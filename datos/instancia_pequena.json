@@ -1,0 +1,243 @@
+{
+  "nombre": "Instancia pequeña — Inundaciones en Ribera Azul (ficticia)",
+  "tipos_ayuda": [
+    {
+      "id": "agua",
+      "nombre": "Agua potable",
+      "unidad": "litro",
+      "indivisible": false,
+      "factor_carga": 1
+    },
+    {
+      "id": "alimentos",
+      "nombre": "Kit de alimentos",
+      "unidad": "kit",
+      "indivisible": true,
+      "factor_carga": 6
+    },
+    {
+      "id": "higiene",
+      "nombre": "Kit de higiene",
+      "unidad": "kit",
+      "indivisible": true,
+      "factor_carga": 2
+    }
+  ],
+  "prioridades": [
+    {
+      "id": "critica",
+      "nombre": "Crítica",
+      "peso": 4
+    },
+    {
+      "id": "alta",
+      "nombre": "Alta",
+      "peso": 3
+    },
+    {
+      "id": "media",
+      "nombre": "Media",
+      "peso": 2
+    },
+    {
+      "id": "baja",
+      "nombre": "Baja",
+      "peso": 1
+    }
+  ],
+  "centros": [
+    {
+      "id": "c1",
+      "nombre": "Bodega Colina Azul",
+      "activo": true,
+      "capacidad_despacho": 1040,
+      "inventario": {
+        "agua": 620.5,
+        "alimentos": 88,
+        "higiene": 32
+      },
+      "reservas": {
+        "agua": 80.5,
+        "alimentos": 12
+      }
+    },
+    {
+      "id": "c2",
+      "nombre": "Centro La Estación",
+      "activo": true,
+      "capacidad_despacho": 680,
+      "inventario": {
+        "agua": 340,
+        "alimentos": 46,
+        "higiene": 12
+      },
+      "reservas": {
+        "higiene": 4
+      }
+    },
+    {
+      "id": "c3",
+      "nombre": "Depósito Las Garzas",
+      "activo": true,
+      "capacidad_despacho": 320,
+      "inventario": {
+        "agua": 185.25,
+        "alimentos": 28,
+        "higiene": 0
+      }
+    }
+  ],
+  "zonas": [
+    {
+      "id": "z1",
+      "nombre": "Ribera Alta",
+      "poblacion": 165,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 310.75,
+        "alimentos": 55,
+        "higiene": 12
+      }
+    },
+    {
+      "id": "z2",
+      "nombre": "Puente Viejo",
+      "poblacion": 110,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 225,
+        "alimentos": 39,
+        "higiene": 0
+      }
+    },
+    {
+      "id": "z3",
+      "nombre": "Isla Verde",
+      "poblacion": 142,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 315.5,
+        "alimentos": 48,
+        "higiene": 22
+      }
+    },
+    {
+      "id": "z4",
+      "nombre": "Los Juncos",
+      "poblacion": 82,
+      "prioridad": "media",
+      "demanda": {
+        "agua": 210,
+        "alimentos": 30,
+        "higiene": 12
+      }
+    },
+    {
+      "id": "z5",
+      "nombre": "Sendero Bajo",
+      "poblacion": 74,
+      "prioridad": "baja",
+      "demanda": {
+        "agua": 190,
+        "alimentos": 22,
+        "higiene": 18
+      }
+    }
+  ],
+  "rutas": [
+    {
+      "id": "r1",
+      "origen": "c1",
+      "destino": "z1",
+      "bloqueada": false,
+      "capacidad": 370,
+      "costo_unitario": 18.5
+    },
+    {
+      "id": "r2",
+      "origen": "c1",
+      "destino": "z2",
+      "bloqueada": false,
+      "capacidad": 275,
+      "costo_unitario": 22,
+      "ayudas_incompatibles": [
+        "higiene"
+      ]
+    },
+    {
+      "id": "r3",
+      "origen": "c1",
+      "destino": "z3",
+      "bloqueada": false,
+      "capacidad": 210,
+      "costo_unitario": 28
+    },
+    {
+      "id": "r4",
+      "origen": "c1",
+      "destino": "z5",
+      "bloqueada": true,
+      "capacidad": 135,
+      "costo_unitario": 35
+    },
+    {
+      "id": "r5",
+      "origen": "c2",
+      "destino": "z1",
+      "bloqueada": false,
+      "capacidad": 225,
+      "costo_unitario": 21
+    },
+    {
+      "id": "r6",
+      "origen": "c2",
+      "destino": "z3",
+      "bloqueada": false,
+      "capacidad": 300,
+      "costo_unitario": 24.5,
+      "ayudas_incompatibles": [
+        "alimentos"
+      ]
+    },
+    {
+      "id": "r7",
+      "origen": "c2",
+      "destino": "z4",
+      "bloqueada": false,
+      "capacidad": 210,
+      "costo_unitario": 30
+    },
+    {
+      "id": "r8",
+      "origen": "c2",
+      "destino": "z5",
+      "bloqueada": false,
+      "capacidad": 155,
+      "costo_unitario": 33
+    },
+    {
+      "id": "r9",
+      "origen": "c3",
+      "destino": "z2",
+      "bloqueada": false,
+      "capacidad": 125,
+      "costo_unitario": 29
+    },
+    {
+      "id": "r10",
+      "origen": "c3",
+      "destino": "z4",
+      "bloqueada": true,
+      "capacidad": 95,
+      "costo_unitario": 31
+    },
+    {
+      "id": "r11",
+      "origen": "c3",
+      "destino": "z5",
+      "bloqueada": false,
+      "capacidad": 160,
+      "costo_unitario": 25
+    }
+  ]
+}

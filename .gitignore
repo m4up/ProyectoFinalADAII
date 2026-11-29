@@ -1,0 +1,40 @@
+# Python y entornos virtuales
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+env/
+ENV/
+pyvenv.cfg
+.pytest_cache/
+
+# Configuración local de editores y del asistente
+.vscode/
+.vs/
+.idea/
+*.pyproj.user
+*.suo
+/.codex/
+/.agents/
+
+# Credenciales y archivos locales
+.env
+.env.*
+*.pem
+*.key
+*.tmp
+*.bak
+*.swp
+*~
+Thumbs.db
+.DS_Store
+proyectoFinalADAII.pdf
+
+# Publicar solo los cuatro escenarios oficiales de datos/
+/datos/*
+!/datos/escenario_ejemplo.json
+!/datos/instancia_pequena.json
+!/datos/instancia_mediana.json
+!/datos/instancia_grande.json
+escenario_editable.json
+escenario_copia*.json

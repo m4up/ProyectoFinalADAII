@@ -1,0 +1,501 @@
+{
+  "nombre": "Instancia mediana — Sismo en Valle de Piedra (ficticia)",
+  "tipos_ayuda": [
+    {
+      "id": "agua",
+      "nombre": "Agua potable",
+      "unidad": "litro",
+      "indivisible": false,
+      "factor_carga": 1
+    },
+    {
+      "id": "alimentos",
+      "nombre": "Kit de alimentos",
+      "unidad": "kit",
+      "indivisible": true,
+      "factor_carga": 6
+    },
+    {
+      "id": "higiene",
+      "nombre": "Kit de higiene",
+      "unidad": "kit",
+      "indivisible": true,
+      "factor_carga": 2
+    },
+    {
+      "id": "mantas",
+      "nombre": "Manta térmica",
+      "unidad": "unidad",
+      "indivisible": true,
+      "factor_carga": 1.8
+    },
+    {
+      "id": "cubierta",
+      "nombre": "Material para cubierta",
+      "unidad": "metro",
+      "indivisible": false,
+      "factor_carga": 0.6
+    }
+  ],
+  "prioridades": [
+    {
+      "id": "critica",
+      "nombre": "Crítica",
+      "peso": 4
+    },
+    {
+      "id": "alta",
+      "nombre": "Alta",
+      "peso": 3
+    },
+    {
+      "id": "media",
+      "nombre": "Media",
+      "peso": 2
+    },
+    {
+      "id": "baja",
+      "nombre": "Baja",
+      "peso": 1
+    }
+  ],
+  "centros": [
+    {
+      "id": "c1",
+      "nombre": "Bodega Horizonte",
+      "activo": true,
+      "capacidad_despacho": 1880,
+      "inventario": {
+        "agua": 1020.5,
+        "alimentos": 190,
+        "higiene": 88,
+        "mantas": 120,
+        "cubierta": 90.5
+      },
+      "reservas": {
+        "alimentos": 30,
+        "cubierta": 15.5
+      }
+    },
+    {
+      "id": "c2",
+      "nombre": "Centro Taller Norte",
+      "activo": true,
+      "capacidad_despacho": 1480,
+      "inventario": {
+        "agua": 895.25,
+        "alimentos": 135,
+        "higiene": 92,
+        "mantas": 85,
+        "cubierta": 135.75
+      },
+      "reservas": {
+        "agua": 110.25
+      }
+    },
+    {
+      "id": "c3",
+      "nombre": "Acopio La Cantera",
+      "activo": true,
+      "capacidad_despacho": 1020,
+      "inventario": {
+        "agua": 560,
+        "alimentos": 95,
+        "higiene": 35,
+        "mantas": 65,
+        "cubierta": 55
+      },
+      "reservas": {
+        "mantas": 12
+      }
+    },
+    {
+      "id": "c4",
+      "nombre": "Depósito Parque Alto",
+      "activo": true,
+      "capacidad_despacho": 1720,
+      "inventario": {
+        "agua": 1200,
+        "alimentos": 170,
+        "higiene": 75,
+        "mantas": 20,
+        "cubierta": 60
+      },
+      "reservas": {
+        "higiene": 10,
+        "alimentos": 22
+      }
+    },
+    {
+      "id": "c5",
+      "nombre": "Bodega Terminal Vieja",
+      "activo": false,
+      "capacidad_despacho": 1340,
+      "inventario": {
+        "agua": 750,
+        "alimentos": 155,
+        "higiene": 100,
+        "mantas": 140,
+        "cubierta": 160
+      }
+    }
+  ],
+  "zonas": [
+    {
+      "id": "z1",
+      "nombre": "Mirador Norte",
+      "poblacion": 310,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 740.5,
+        "alimentos": 115,
+        "higiene": 42,
+        "mantas": 70,
+        "cubierta": 55.25
+      }
+    },
+    {
+      "id": "z2",
+      "nombre": "Barrio La Loma",
+      "poblacion": 275,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 615.25,
+        "alimentos": 97,
+        "higiene": 33,
+        "mantas": 55,
+        "cubierta": 65
+      }
+    },
+    {
+      "id": "z3",
+      "nombre": "Paseo de Piedra",
+      "poblacion": 180,
+      "prioridad": "media",
+      "demanda": {
+        "agua": 410,
+        "alimentos": 63,
+        "higiene": 14,
+        "mantas": 45,
+        "cubierta": 0
+      }
+    },
+    {
+      "id": "z4",
+      "nombre": "Sector Las Terrazas",
+      "poblacion": 340,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 810,
+        "alimentos": 120,
+        "higiene": 52,
+        "mantas": 100,
+        "cubierta": 70.5
+      }
+    },
+    {
+      "id": "z5",
+      "nombre": "Las Plazas",
+      "poblacion": 118,
+      "prioridad": "baja",
+      "demanda": {
+        "agua": 285,
+        "alimentos": 41,
+        "higiene": 0,
+        "mantas": 36,
+        "cubierta": 20
+      }
+    },
+    {
+      "id": "z6",
+      "nombre": "La Alborada",
+      "poblacion": 205,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 520.5,
+        "alimentos": 85,
+        "higiene": 36,
+        "mantas": 58,
+        "cubierta": 43.75
+      }
+    },
+    {
+      "id": "z7",
+      "nombre": "Corredor del Parque",
+      "poblacion": 168,
+      "prioridad": "media",
+      "demanda": {
+        "agua": 360,
+        "alimentos": 58,
+        "higiene": 31,
+        "mantas": 50,
+        "cubierta": 30
+      }
+    },
+    {
+      "id": "z8",
+      "nombre": "Conjunto Los Cedros",
+      "poblacion": 245,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 690,
+        "alimentos": 95,
+        "higiene": 39,
+        "mantas": 81,
+        "cubierta": 63
+      }
+    },
+    {
+      "id": "z9",
+      "nombre": "Vereda Las Losas",
+      "poblacion": 95,
+      "prioridad": "baja",
+      "demanda": {
+        "agua": 210.25,
+        "alimentos": 34,
+        "higiene": 15,
+        "mantas": 0,
+        "cubierta": 18.5
+      }
+    },
+    {
+      "id": "z10",
+      "nombre": "Sector Las Agujas",
+      "poblacion": 212,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 610,
+        "alimentos": 80,
+        "higiene": 40,
+        "mantas": 69,
+        "cubierta": 57
+      }
+    }
+  ],
+  "rutas": [
+    {
+      "id": "r1",
+      "origen": "c1",
+      "destino": "z1",
+      "bloqueada": false,
+      "capacidad": 261,
+      "costo_unitario": 25.5
+    },
+    {
+      "id": "r2",
+      "origen": "c1",
+      "destino": "z2",
+      "bloqueada": false,
+      "capacidad": 308,
+      "costo_unitario": 29.75,
+      "ayudas_incompatibles": [
+        "cubierta"
+      ]
+    },
+    {
+      "id": "r3",
+      "origen": "c1",
+      "destino": "z3",
+      "bloqueada": false,
+      "capacidad": 355,
+      "costo_unitario": 34.0
+    },
+    {
+      "id": "r4",
+      "origen": "c1",
+      "destino": "z4",
+      "bloqueada": true,
+      "capacidad": 402,
+      "costo_unitario": 38.25
+    },
+    {
+      "id": "r5",
+      "origen": "c1",
+      "destino": "z7",
+      "bloqueada": false,
+      "capacidad": 543,
+      "costo_unitario": 22.5
+    },
+    {
+      "id": "r6",
+      "origen": "c2",
+      "destino": "z1",
+      "bloqueada": false,
+      "capacidad": 320,
+      "costo_unitario": 28.75
+    },
+    {
+      "id": "r7",
+      "origen": "c2",
+      "destino": "z2",
+      "bloqueada": false,
+      "capacidad": 367,
+      "costo_unitario": 33.0
+    },
+    {
+      "id": "r8",
+      "origen": "c2",
+      "destino": "z4",
+      "bloqueada": false,
+      "capacidad": 461,
+      "costo_unitario": 41.5
+    },
+    {
+      "id": "r9",
+      "origen": "c2",
+      "destino": "z5",
+      "bloqueada": false,
+      "capacidad": 508,
+      "costo_unitario": 45.75
+    },
+    {
+      "id": "r10",
+      "origen": "c2",
+      "destino": "z6",
+      "bloqueada": true,
+      "capacidad": 555,
+      "costo_unitario": 21.5
+    },
+    {
+      "id": "r11",
+      "origen": "c2",
+      "destino": "z8",
+      "bloqueada": false,
+      "capacidad": 204,
+      "costo_unitario": 30.0,
+      "ayudas_incompatibles": [
+        "agua",
+        "higiene"
+      ]
+    },
+    {
+      "id": "r12",
+      "origen": "c3",
+      "destino": "z2",
+      "bloqueada": false,
+      "capacidad": 426,
+      "costo_unitario": 36.25
+    },
+    {
+      "id": "r13",
+      "origen": "c3",
+      "destino": "z4",
+      "bloqueada": false,
+      "capacidad": 520,
+      "costo_unitario": 44.75,
+      "ayudas_incompatibles": [
+        "mantas"
+      ]
+    },
+    {
+      "id": "r14",
+      "origen": "c3",
+      "destino": "z5",
+      "bloqueada": false,
+      "capacidad": 567,
+      "costo_unitario": 20.5
+    },
+    {
+      "id": "r15",
+      "origen": "c3",
+      "destino": "z7",
+      "bloqueada": false,
+      "capacidad": 216,
+      "costo_unitario": 29.0
+    },
+    {
+      "id": "r16",
+      "origen": "c3",
+      "destino": "z9",
+      "bloqueada": true,
+      "capacidad": 310,
+      "costo_unitario": 37.5
+    },
+    {
+      "id": "r17",
+      "origen": "c4",
+      "destino": "z3",
+      "bloqueada": false,
+      "capacidad": 532,
+      "costo_unitario": 43.75
+    },
+    {
+      "id": "r18",
+      "origen": "c4",
+      "destino": "z6",
+      "bloqueada": false,
+      "capacidad": 228,
+      "costo_unitario": 28.0
+    },
+    {
+      "id": "r19",
+      "origen": "c4",
+      "destino": "z8",
+      "bloqueada": false,
+      "capacidad": 322,
+      "costo_unitario": 36.5
+    },
+    {
+      "id": "r20",
+      "origen": "c4",
+      "destino": "z9",
+      "bloqueada": false,
+      "capacidad": 369,
+      "costo_unitario": 40.75
+    },
+    {
+      "id": "r21",
+      "origen": "c4",
+      "destino": "z10",
+      "bloqueada": false,
+      "capacidad": 416,
+      "costo_unitario": 45.0,
+      "ayudas_incompatibles": [
+        "cubierta"
+      ]
+    },
+    {
+      "id": "r22",
+      "origen": "c5",
+      "destino": "z1",
+      "bloqueada": false,
+      "capacidad": 497,
+      "costo_unitario": 38.5
+    },
+    {
+      "id": "r23",
+      "origen": "c5",
+      "destino": "z5",
+      "bloqueada": false,
+      "capacidad": 240,
+      "costo_unitario": 27.0
+    },
+    {
+      "id": "r24",
+      "origen": "c5",
+      "destino": "z6",
+      "bloqueada": false,
+      "capacidad": 287,
+      "costo_unitario": 31.25,
+      "ayudas_incompatibles": [
+        "alimentos"
+      ]
+    },
+    {
+      "id": "r25",
+      "origen": "c5",
+      "destino": "z9",
+      "bloqueada": false,
+      "capacidad": 428,
+      "costo_unitario": 44.0
+    },
+    {
+      "id": "r26",
+      "origen": "c5",
+      "destino": "z10",
+      "bloqueada": true,
+      "capacidad": 475,
+      "costo_unitario": 19.75
+    }
+  ]
+}

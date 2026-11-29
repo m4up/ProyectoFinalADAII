@@ -1,0 +1,1047 @@
+{
+  "nombre": "Instancia grande — Incendios forestales en Sierra del Mirlo (ficticia)",
+  "tipos_ayuda": [
+    {
+      "id": "agua",
+      "nombre": "Agua potable",
+      "unidad": "litro",
+      "indivisible": false,
+      "factor_carga": 1
+    },
+    {
+      "id": "alimentos",
+      "nombre": "Kit de alimentos",
+      "unidad": "kit",
+      "indivisible": true,
+      "factor_carga": 6
+    },
+    {
+      "id": "higiene",
+      "nombre": "Kit de higiene",
+      "unidad": "kit",
+      "indivisible": true,
+      "factor_carga": 2
+    },
+    {
+      "id": "mantas",
+      "nombre": "Manta térmica",
+      "unidad": "unidad",
+      "indivisible": true,
+      "factor_carga": 1.8
+    },
+    {
+      "id": "cubierta",
+      "nombre": "Material para cubierta",
+      "unidad": "metro",
+      "indivisible": false,
+      "factor_carga": 0.6
+    },
+    {
+      "id": "mascarillas",
+      "nombre": "Mascarilla de protección",
+      "unidad": "unidad",
+      "indivisible": true,
+      "factor_carga": 0.1
+    }
+  ],
+  "prioridades": [
+    {
+      "id": "critica",
+      "nombre": "Crítica",
+      "peso": 4
+    },
+    {
+      "id": "alta",
+      "nombre": "Alta",
+      "peso": 3
+    },
+    {
+      "id": "media",
+      "nombre": "Media",
+      "peso": 2
+    },
+    {
+      "id": "baja",
+      "nombre": "Baja",
+      "peso": 1
+    }
+  ],
+  "centros": [
+    {
+      "id": "c1",
+      "nombre": "Acopio Bosque Norte",
+      "activo": true,
+      "capacidad_despacho": 3400,
+      "inventario": {
+        "agua": 2400.5,
+        "alimentos": 395,
+        "higiene": 140,
+        "mantas": 145,
+        "cubierta": 135.5,
+        "mascarillas": 1850
+      },
+      "reservas": {
+        "agua": 350.5,
+        "mascarillas": 250
+      }
+    },
+    {
+      "id": "c2",
+      "nombre": "Bodega Camino Verde",
+      "activo": true,
+      "capacidad_despacho": 2710,
+      "inventario": {
+        "agua": 1800,
+        "alimentos": 300,
+        "higiene": 195,
+        "mantas": 130,
+        "cubierta": 200,
+        "mascarillas": 900
+      },
+      "reservas": {
+        "alimentos": 40,
+        "cubierta": 25
+      }
+    },
+    {
+      "id": "c3",
+      "nombre": "Estación La Cumbre",
+      "activo": true,
+      "capacidad_despacho": 2130,
+      "inventario": {
+        "agua": 1650.25,
+        "alimentos": 260,
+        "higiene": 107,
+        "mantas": 100,
+        "cubierta": 72.5,
+        "mascarillas": 1550
+      },
+      "reservas": {
+        "agua": 200.25,
+        "mantas": 20
+      }
+    },
+    {
+      "id": "c4",
+      "nombre": "Centro del Vivero",
+      "activo": true,
+      "capacidad_despacho": 2920,
+      "inventario": {
+        "agua": 1910,
+        "alimentos": 280,
+        "higiene": 188,
+        "mantas": 220,
+        "cubierta": 190,
+        "mascarillas": 1100
+      },
+      "reservas": {
+        "higiene": 25
+      }
+    },
+    {
+      "id": "c5",
+      "nombre": "Bodega Valle Claro",
+      "activo": true,
+      "capacidad_despacho": 2420,
+      "inventario": {
+        "agua": 1600,
+        "alimentos": 215,
+        "higiene": 60,
+        "mantas": 190,
+        "cubierta": 285.5,
+        "mascarillas": 1420
+      },
+      "reservas": {
+        "cubierta": 35.5
+      }
+    },
+    {
+      "id": "c6",
+      "nombre": "Puesto La Quebrada",
+      "activo": true,
+      "capacidad_despacho": 1800,
+      "inventario": {
+        "agua": 1120.75,
+        "alimentos": 155,
+        "higiene": 95,
+        "mantas": 70,
+        "cubierta": 150,
+        "mascarillas": 1250
+      },
+      "reservas": {
+        "alimentos": 20
+      }
+    },
+    {
+      "id": "c7",
+      "nombre": "Depósito Ladera Este",
+      "activo": false,
+      "capacidad_despacho": 2610,
+      "inventario": {
+        "agua": 2200,
+        "alimentos": 285,
+        "higiene": 135,
+        "mantas": 160,
+        "cubierta": 205,
+        "mascarillas": 1710
+      }
+    },
+    {
+      "id": "c8",
+      "nombre": "Centro Camino del Pino",
+      "activo": false,
+      "capacidad_despacho": 1910,
+      "inventario": {
+        "agua": 1310,
+        "alimentos": 155,
+        "higiene": 80,
+        "mantas": 120,
+        "cubierta": 80,
+        "mascarillas": 1330
+      }
+    }
+  ],
+  "zonas": [
+    {
+      "id": "z1",
+      "nombre": "Loma del Viento",
+      "poblacion": 209,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 607,
+        "alimentos": 84,
+        "higiene": 35,
+        "mantas": 43,
+        "cubierta": 33.5,
+        "mascarillas": 337
+      }
+    },
+    {
+      "id": "z2",
+      "nombre": "Barrio Laurel",
+      "poblacion": 288,
+      "prioridad": "media",
+      "demanda": {
+        "agua": 734,
+        "alimentos": 103,
+        "higiene": 46,
+        "mantas": 64,
+        "cubierta": 46.5,
+        "mascarillas": 434
+      }
+    },
+    {
+      "id": "z3",
+      "nombre": "Vereda Umbría",
+      "poblacion": 367,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 861.25,
+        "alimentos": 122,
+        "higiene": 57,
+        "mantas": 85,
+        "cubierta": 59.5,
+        "mascarillas": 531
+      }
+    },
+    {
+      "id": "z4",
+      "nombre": "Alto Ciprés",
+      "poblacion": 446,
+      "prioridad": "baja",
+      "demanda": {
+        "agua": 988,
+        "alimentos": 141,
+        "higiene": 68,
+        "mantas": 106,
+        "cubierta": 0,
+        "mascarillas": 628
+      }
+    },
+    {
+      "id": "z5",
+      "nombre": "Pradera Clara",
+      "poblacion": 525,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 1115,
+        "alimentos": 160,
+        "higiene": 79,
+        "mantas": 0,
+        "cubierta": 85.5,
+        "mascarillas": 725
+      }
+    },
+    {
+      "id": "z6",
+      "nombre": "Quebrada Rubia",
+      "poblacion": 604,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 1242.25,
+        "alimentos": 179,
+        "higiene": 90,
+        "mantas": 53,
+        "cubierta": 98.5,
+        "mascarillas": 822
+      }
+    },
+    {
+      "id": "z7",
+      "nombre": "Paso de Niebla",
+      "poblacion": 173,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 1369,
+        "alimentos": 73,
+        "higiene": 33,
+        "mantas": 74,
+        "cubierta": 111.5,
+        "mascarillas": 309
+      }
+    },
+    {
+      "id": "z8",
+      "nombre": "Los Abedules",
+      "poblacion": 252,
+      "prioridad": "media",
+      "demanda": {
+        "agua": 546,
+        "alimentos": 92,
+        "higiene": 44,
+        "mantas": 95,
+        "cubierta": 0,
+        "mascarillas": 406
+      }
+    },
+    {
+      "id": "z9",
+      "nombre": "Santuario Verde",
+      "poblacion": 331,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 673.25,
+        "alimentos": 111,
+        "higiene": 55,
+        "mantas": 116,
+        "cubierta": 32.5,
+        "mascarillas": 503
+      }
+    },
+    {
+      "id": "z10",
+      "nombre": "Cañada Norte",
+      "poblacion": 410,
+      "prioridad": "baja",
+      "demanda": {
+        "agua": 800,
+        "alimentos": 130,
+        "higiene": 66,
+        "mantas": 0,
+        "cubierta": 45.5,
+        "mascarillas": 600
+      }
+    },
+    {
+      "id": "z11",
+      "nombre": "Ladera del Río",
+      "poblacion": 489,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 927,
+        "alimentos": 149,
+        "higiene": 77,
+        "mantas": 63,
+        "cubierta": 58.5,
+        "mascarillas": 697
+      }
+    },
+    {
+      "id": "z12",
+      "nombre": "El Abra",
+      "poblacion": 568,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 1054.25,
+        "alimentos": 168,
+        "higiene": 88,
+        "mantas": 84,
+        "cubierta": 0,
+        "mascarillas": 794
+      }
+    },
+    {
+      "id": "z13",
+      "nombre": "Camino del Olmo",
+      "poblacion": 137,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 1181,
+        "alimentos": 187,
+        "higiene": 31,
+        "mantas": 105,
+        "cubierta": 84.5,
+        "mascarillas": 281
+      }
+    },
+    {
+      "id": "z14",
+      "nombre": "Rincón del Sauce",
+      "poblacion": 216,
+      "prioridad": "media",
+      "demanda": {
+        "agua": 1308,
+        "alimentos": 81,
+        "higiene": 42,
+        "mantas": 31,
+        "cubierta": 97.5,
+        "mascarillas": 378
+      }
+    },
+    {
+      "id": "z15",
+      "nombre": "Peña Serena",
+      "poblacion": 295,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 485.25,
+        "alimentos": 100,
+        "higiene": 53,
+        "mantas": 0,
+        "cubierta": 110.5,
+        "mascarillas": 475
+      }
+    },
+    {
+      "id": "z16",
+      "nombre": "Cumbre Nueva",
+      "poblacion": 374,
+      "prioridad": "baja",
+      "demanda": {
+        "agua": 612,
+        "alimentos": 119,
+        "higiene": 64,
+        "mantas": 73,
+        "cubierta": 0,
+        "mascarillas": 572
+      }
+    },
+    {
+      "id": "z17",
+      "nombre": "Llano de Pinos",
+      "poblacion": 453,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 739,
+        "alimentos": 138,
+        "higiene": 75,
+        "mantas": 94,
+        "cubierta": 31.5,
+        "mascarillas": 669
+      }
+    },
+    {
+      "id": "z18",
+      "nombre": "Colina del Mirlo",
+      "poblacion": 532,
+      "prioridad": "critica",
+      "demanda": {
+        "agua": 866.25,
+        "alimentos": 157,
+        "higiene": 86,
+        "mantas": 115,
+        "cubierta": 44.5,
+        "mascarillas": 766
+      }
+    },
+    {
+      "id": "z19",
+      "nombre": "Vereda Rastrojo",
+      "poblacion": 611,
+      "prioridad": "alta",
+      "demanda": {
+        "agua": 993,
+        "alimentos": 176,
+        "higiene": 29,
+        "mantas": 41,
+        "cubierta": 57.5,
+        "mascarillas": 253
+      }
+    },
+    {
+      "id": "z20",
+      "nombre": "Portillo Sur",
+      "poblacion": 180,
+      "prioridad": "media",
+      "demanda": {
+        "agua": 1120,
+        "alimentos": 70,
+        "higiene": 40,
+        "mantas": 0,
+        "cubierta": 0,
+        "mascarillas": 350
+      }
+    }
+  ],
+  "rutas": [
+    {
+      "id": "r1",
+      "origen": "c1",
+      "destino": "z1",
+      "bloqueada": false,
+      "capacidad": 326,
+      "costo_unitario": 29.5
+    },
+    {
+      "id": "r2",
+      "origen": "c1",
+      "destino": "z2",
+      "bloqueada": false,
+      "capacidad": 379,
+      "costo_unitario": 35.25,
+      "ayudas_incompatibles": [
+        "cubierta"
+      ]
+    },
+    {
+      "id": "r3",
+      "origen": "c1",
+      "destino": "z3",
+      "bloqueada": false,
+      "capacidad": 432,
+      "costo_unitario": 41.0,
+      "ayudas_incompatibles": [
+        "mascarillas"
+      ]
+    },
+    {
+      "id": "r4",
+      "origen": "c1",
+      "destino": "z5",
+      "bloqueada": false,
+      "capacidad": 538,
+      "costo_unitario": 52.5
+    },
+    {
+      "id": "r5",
+      "origen": "c1",
+      "destino": "z7",
+      "bloqueada": true,
+      "capacidad": 644,
+      "costo_unitario": 23.0
+    },
+    {
+      "id": "r6",
+      "origen": "c1",
+      "destino": "z8",
+      "bloqueada": false,
+      "capacidad": 697,
+      "costo_unitario": 28.75
+    },
+    {
+      "id": "r7",
+      "origen": "c1",
+      "destino": "z10",
+      "bloqueada": false,
+      "capacidad": 803,
+      "costo_unitario": 40.25
+    },
+    {
+      "id": "r8",
+      "origen": "c1",
+      "destino": "z13",
+      "bloqueada": false,
+      "capacidad": 242,
+      "costo_unitario": 57.5
+    },
+    {
+      "id": "r9",
+      "origen": "c1",
+      "destino": "z14",
+      "bloqueada": true,
+      "capacidad": 295,
+      "costo_unitario": 22.25,
+      "ayudas_incompatibles": [
+        "agua"
+      ]
+    },
+    {
+      "id": "r10",
+      "origen": "c2",
+      "destino": "z1",
+      "bloqueada": false,
+      "capacidad": 409,
+      "costo_unitario": 34.25
+    },
+    {
+      "id": "r11",
+      "origen": "c2",
+      "destino": "z2",
+      "bloqueada": false,
+      "capacidad": 462,
+      "costo_unitario": 40.0
+    },
+    {
+      "id": "r12",
+      "origen": "c2",
+      "destino": "z4",
+      "bloqueada": true,
+      "capacidad": 568,
+      "costo_unitario": 51.5
+    },
+    {
+      "id": "r13",
+      "origen": "c2",
+      "destino": "z6",
+      "bloqueada": false,
+      "capacidad": 674,
+      "costo_unitario": 22.0,
+      "ayudas_incompatibles": [
+        "mantas",
+        "cubierta"
+      ]
+    },
+    {
+      "id": "r14",
+      "origen": "c2",
+      "destino": "z8",
+      "bloqueada": false,
+      "capacidad": 780,
+      "costo_unitario": 33.5
+    },
+    {
+      "id": "r15",
+      "origen": "c2",
+      "destino": "z9",
+      "bloqueada": false,
+      "capacidad": 833,
+      "costo_unitario": 39.25
+    },
+    {
+      "id": "r16",
+      "origen": "c2",
+      "destino": "z11",
+      "bloqueada": false,
+      "capacidad": 219,
+      "costo_unitario": 50.75,
+      "ayudas_incompatibles": [
+        "agua"
+      ]
+    },
+    {
+      "id": "r17",
+      "origen": "c2",
+      "destino": "z14",
+      "bloqueada": false,
+      "capacidad": 378,
+      "costo_unitario": 27.0
+    },
+    {
+      "id": "r18",
+      "origen": "c3",
+      "destino": "z3",
+      "bloqueada": false,
+      "capacidad": 598,
+      "costo_unitario": 50.5
+    },
+    {
+      "id": "r19",
+      "origen": "c3",
+      "destino": "z4",
+      "bloqueada": false,
+      "capacidad": 651,
+      "costo_unitario": 56.25
+    },
+    {
+      "id": "r20",
+      "origen": "c3",
+      "destino": "z5",
+      "bloqueada": false,
+      "capacidad": 704,
+      "costo_unitario": 21.0
+    },
+    {
+      "id": "r21",
+      "origen": "c3",
+      "destino": "z7",
+      "bloqueada": false,
+      "capacidad": 810,
+      "costo_unitario": 32.5
+    },
+    {
+      "id": "r22",
+      "origen": "c3",
+      "destino": "z10",
+      "bloqueada": false,
+      "capacidad": 249,
+      "costo_unitario": 49.75
+    },
+    {
+      "id": "r23",
+      "origen": "c3",
+      "destino": "z12",
+      "bloqueada": true,
+      "capacidad": 355,
+      "costo_unitario": 20.25
+    },
+    {
+      "id": "r24",
+      "origen": "c3",
+      "destino": "z15",
+      "bloqueada": false,
+      "capacidad": 514,
+      "costo_unitario": 37.5,
+      "ayudas_incompatibles": [
+        "alimentos"
+      ]
+    },
+    {
+      "id": "r25",
+      "origen": "c3",
+      "destino": "z16",
+      "bloqueada": false,
+      "capacidad": 567,
+      "costo_unitario": 43.25
+    },
+    {
+      "id": "r26",
+      "origen": "c4",
+      "destino": "z2",
+      "bloqueada": false,
+      "capacidad": 628,
+      "costo_unitario": 49.5
+    },
+    {
+      "id": "r27",
+      "origen": "c4",
+      "destino": "z5",
+      "bloqueada": false,
+      "capacidad": 787,
+      "costo_unitario": 25.75
+    },
+    {
+      "id": "r28",
+      "origen": "c4",
+      "destino": "z6",
+      "bloqueada": false,
+      "capacidad": 840,
+      "costo_unitario": 31.5
+    },
+    {
+      "id": "r29",
+      "origen": "c4",
+      "destino": "z9",
+      "bloqueada": false,
+      "capacidad": 279,
+      "costo_unitario": 48.75
+    },
+    {
+      "id": "r30",
+      "origen": "c4",
+      "destino": "z11",
+      "bloqueada": false,
+      "capacidad": 385,
+      "costo_unitario": 19.25
+    },
+    {
+      "id": "r31",
+      "origen": "c4",
+      "destino": "z12",
+      "bloqueada": false,
+      "capacidad": 438,
+      "costo_unitario": 25.0
+    },
+    {
+      "id": "r32",
+      "origen": "c4",
+      "destino": "z13",
+      "bloqueada": false,
+      "capacidad": 491,
+      "costo_unitario": 30.75,
+      "ayudas_incompatibles": [
+        "higiene"
+      ]
+    },
+    {
+      "id": "r33",
+      "origen": "c4",
+      "destino": "z17",
+      "bloqueada": false,
+      "capacidad": 703,
+      "costo_unitario": 53.75
+    },
+    {
+      "id": "r34",
+      "origen": "c4",
+      "destino": "z18",
+      "bloqueada": true,
+      "capacidad": 756,
+      "costo_unitario": 59.5,
+      "ayudas_incompatibles": [
+        "cubierta",
+        "mantas"
+      ]
+    },
+    {
+      "id": "r35",
+      "origen": "c5",
+      "destino": "z4",
+      "bloqueada": false,
+      "capacidad": 817,
+      "costo_unitario": 24.75
+    },
+    {
+      "id": "r36",
+      "origen": "c5",
+      "destino": "z7",
+      "bloqueada": false,
+      "capacidad": 256,
+      "costo_unitario": 42.0
+    },
+    {
+      "id": "r37",
+      "origen": "c5",
+      "destino": "z8",
+      "bloqueada": false,
+      "capacidad": 309,
+      "costo_unitario": 47.75
+    },
+    {
+      "id": "r38",
+      "origen": "c5",
+      "destino": "z10",
+      "bloqueada": true,
+      "capacidad": 415,
+      "costo_unitario": 59.25
+    },
+    {
+      "id": "r39",
+      "origen": "c5",
+      "destino": "z12",
+      "bloqueada": false,
+      "capacidad": 521,
+      "costo_unitario": 29.75
+    },
+    {
+      "id": "r40",
+      "origen": "c5",
+      "destino": "z14",
+      "bloqueada": false,
+      "capacidad": 627,
+      "costo_unitario": 41.25
+    },
+    {
+      "id": "r41",
+      "origen": "c5",
+      "destino": "z15",
+      "bloqueada": false,
+      "capacidad": 680,
+      "costo_unitario": 47.0
+    },
+    {
+      "id": "r42",
+      "origen": "c5",
+      "destino": "z17",
+      "bloqueada": false,
+      "capacidad": 786,
+      "costo_unitario": 58.5,
+      "ayudas_incompatibles": [
+        "agua",
+        "cubierta"
+      ]
+    },
+    {
+      "id": "r43",
+      "origen": "c6",
+      "destino": "z6",
+      "bloqueada": false,
+      "capacidad": 286,
+      "costo_unitario": 41.0
+    },
+    {
+      "id": "r44",
+      "origen": "c6",
+      "destino": "z9",
+      "bloqueada": false,
+      "capacidad": 445,
+      "costo_unitario": 58.25
+    },
+    {
+      "id": "r45",
+      "origen": "c6",
+      "destino": "z11",
+      "bloqueada": false,
+      "capacidad": 551,
+      "costo_unitario": 28.75
+    },
+    {
+      "id": "r46",
+      "origen": "c6",
+      "destino": "z13",
+      "bloqueada": true,
+      "capacidad": 657,
+      "costo_unitario": 40.25
+    },
+    {
+      "id": "r47",
+      "origen": "c6",
+      "destino": "z15",
+      "bloqueada": false,
+      "capacidad": 763,
+      "costo_unitario": 51.75
+    },
+    {
+      "id": "r48",
+      "origen": "c6",
+      "destino": "z16",
+      "bloqueada": false,
+      "capacidad": 816,
+      "costo_unitario": 57.5
+    },
+    {
+      "id": "r49",
+      "origen": "c6",
+      "destino": "z17",
+      "bloqueada": false,
+      "capacidad": 869,
+      "costo_unitario": 22.25
+    },
+    {
+      "id": "r50",
+      "origen": "c6",
+      "destino": "z19",
+      "bloqueada": false,
+      "capacidad": 255,
+      "costo_unitario": 33.75,
+      "ayudas_incompatibles": [
+        "cubierta"
+      ]
+    },
+    {
+      "id": "r51",
+      "origen": "c7",
+      "destino": "z2",
+      "bloqueada": false,
+      "capacidad": 877,
+      "costo_unitario": 22.75
+    },
+    {
+      "id": "r52",
+      "origen": "c7",
+      "destino": "z6",
+      "bloqueada": false,
+      "capacidad": 369,
+      "costo_unitario": 45.75
+    },
+    {
+      "id": "r53",
+      "origen": "c7",
+      "destino": "z9",
+      "bloqueada": false,
+      "capacidad": 528,
+      "costo_unitario": 22.0
+    },
+    {
+      "id": "r54",
+      "origen": "c7",
+      "destino": "z12",
+      "bloqueada": false,
+      "capacidad": 687,
+      "costo_unitario": 39.25
+    },
+    {
+      "id": "r55",
+      "origen": "c7",
+      "destino": "z15",
+      "bloqueada": false,
+      "capacidad": 846,
+      "costo_unitario": 56.5,
+      "ayudas_incompatibles": [
+        "mascarillas"
+      ]
+    },
+    {
+      "id": "r56",
+      "origen": "c7",
+      "destino": "z18",
+      "bloqueada": false,
+      "capacidad": 285,
+      "costo_unitario": 32.75
+    },
+    {
+      "id": "r57",
+      "origen": "c7",
+      "destino": "z19",
+      "bloqueada": true,
+      "capacidad": 338,
+      "costo_unitario": 38.5
+    },
+    {
+      "id": "r58",
+      "origen": "c8",
+      "destino": "z1",
+      "bloqueada": false,
+      "capacidad": 907,
+      "costo_unitario": 21.75
+    },
+    {
+      "id": "r59",
+      "origen": "c8",
+      "destino": "z3",
+      "bloqueada": false,
+      "capacidad": 293,
+      "costo_unitario": 33.25
+    },
+    {
+      "id": "r60",
+      "origen": "c8",
+      "destino": "z8",
+      "bloqueada": false,
+      "capacidad": 558,
+      "costo_unitario": 21.0
+    },
+    {
+      "id": "r61",
+      "origen": "c8",
+      "destino": "z10",
+      "bloqueada": false,
+      "capacidad": 664,
+      "costo_unitario": 32.5
+    },
+    {
+      "id": "r62",
+      "origen": "c8",
+      "destino": "z13",
+      "bloqueada": false,
+      "capacidad": 823,
+      "costo_unitario": 49.75
+    },
+    {
+      "id": "r63",
+      "origen": "c8",
+      "destino": "z16",
+      "bloqueada": true,
+      "capacidad": 262,
+      "costo_unitario": 26.0
+    },
+    {
+      "id": "r64",
+      "origen": "c8",
+      "destino": "z18",
+      "bloqueada": false,
+      "capacidad": 368,
+      "costo_unitario": 37.5
+    },
+    {
+      "id": "r65",
+      "origen": "c8",
+      "destino": "z20",
+      "bloqueada": false,
+      "capacidad": 474,
+      "costo_unitario": 49.0,
+      "ayudas_incompatibles": [
+        "agua"
+      ]
+    }
+  ]
+}

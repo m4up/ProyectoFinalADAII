@@ -1,0 +1,41 @@
+{
+  "nombre": "Emergencia por lluvias",
+  "tipos_ayuda": [
+    {"id": "mercado", "nombre": "Kit de mercado", "unidad": "kit", "indivisible": true, "factor_carga": 5},
+    {"id": "agua", "nombre": "Agua potable", "unidad": "litro", "indivisible": false, "factor_carga": 1}
+  ],
+  "prioridades": [
+    {"id": "critica", "nombre": "Crítica", "peso": 4},
+    {"id": "alta", "nombre": "Alta", "peso": 3},
+    {"id": "media", "nombre": "Media", "peso": 2}
+  ],
+  "centros": [
+    {
+      "id": "c1",
+      "nombre": "Centro Norte",
+      "activo": true,
+      "capacidad_despacho": 190,
+      "inventario": {"mercado": 25, "agua": 100},
+      "reservas": {"mercado": 5}
+    },
+    {
+      "id": "c2",
+      "nombre": "Centro Sur",
+      "activo": true,
+      "capacidad_despacho": 120,
+      "inventario": {"mercado": 10, "agua": 80}
+    }
+  ],
+  "zonas": [
+    {"id": "z1", "nombre": "La Rivera", "poblacion": 160, "prioridad": "critica", "demanda": {"mercado": 18, "agua": 85}},
+    {"id": "z2", "nombre": "El Prado", "poblacion": 110, "prioridad": "alta", "demanda": {"mercado": 12, "agua": 65}},
+    {"id": "z3", "nombre": "Los Pinos", "poblacion": 75, "prioridad": "media", "demanda": {"mercado": 10, "agua": 55}}
+  ],
+  "rutas": [
+    {"id": "r1", "origen": "c1", "destino": "z1", "bloqueada": false, "capacidad": 130, "costo_unitario": 100},
+    {"id": "r2", "origen": "c1", "destino": "z2", "bloqueada": true, "capacidad": 100, "costo_unitario": 80},
+    {"id": "r3", "origen": "c1", "destino": "z3", "bloqueada": false, "capacidad": 70, "costo_unitario": 110},
+    {"id": "r4", "origen": "c2", "destino": "z2", "bloqueada": false, "capacidad": 90, "costo_unitario": 95},
+    {"id": "r5", "origen": "c2", "destino": "z1", "bloqueada": false, "capacidad": 70, "costo_unitario": 120, "ayudas_incompatibles": ["mercado"]}
+  ]
+}
