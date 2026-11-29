@@ -88,7 +88,7 @@ class PruebasRutas(TestCase):
         registrar_ruta(escenario, "r5", "c2", "z1", 20.5, 19.25, False, ["mercado"], editar=True)
         ruta_esperada["bloqueada"] = False
         self.assertEqual(escenario, esperado)
-        registrar_ruta(escenario, "r1", "c1", "z1", 130, 100, False, [], editar=True)
+        registrar_ruta(escenario, "r1", "c1", "z1", 130, 10_000, False, [], editar=True)
         self.assertEqual(escenario, esperado)
 
     def test_retirar_incompatibilidad_y_ruta_libera_sus_referencias(self):

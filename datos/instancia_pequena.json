@@ -151,7 +151,7 @@
       "destino": "z1",
       "bloqueada": false,
       "capacidad": 370,
-      "costo_unitario": 18.5
+      "costo_unitario": 1850
     },
     {
       "id": "r2",
@@ -159,7 +159,7 @@
       "destino": "z2",
       "bloqueada": false,
       "capacidad": 275,
-      "costo_unitario": 22,
+      "costo_unitario": 2200,
       "ayudas_incompatibles": [
         "higiene"
       ]
@@ -170,7 +170,7 @@
       "destino": "z3",
       "bloqueada": false,
       "capacidad": 210,
-      "costo_unitario": 28
+      "costo_unitario": 2800
     },
     {
       "id": "r4",
@@ -178,7 +178,7 @@
       "destino": "z5",
       "bloqueada": true,
       "capacidad": 135,
-      "costo_unitario": 35
+      "costo_unitario": 3500
     },
     {
       "id": "r5",
@@ -186,7 +186,7 @@
       "destino": "z1",
       "bloqueada": false,
       "capacidad": 225,
-      "costo_unitario": 21
+      "costo_unitario": 2100
     },
     {
       "id": "r6",
@@ -194,7 +194,7 @@
       "destino": "z3",
       "bloqueada": false,
       "capacidad": 300,
-      "costo_unitario": 24.5,
+      "costo_unitario": 2450,
       "ayudas_incompatibles": [
         "alimentos"
       ]
@@ -205,7 +205,7 @@
       "destino": "z4",
       "bloqueada": false,
       "capacidad": 210,
-      "costo_unitario": 30
+      "costo_unitario": 3000
     },
     {
       "id": "r8",
@@ -213,7 +213,7 @@
       "destino": "z5",
       "bloqueada": false,
       "capacidad": 155,
-      "costo_unitario": 33
+      "costo_unitario": 3300
     },
     {
       "id": "r9",
@@ -221,7 +221,7 @@
       "destino": "z2",
       "bloqueada": false,
       "capacidad": 125,
-      "costo_unitario": 29
+      "costo_unitario": 2900
     },
     {
       "id": "r10",
@@ -229,7 +229,7 @@
       "destino": "z4",
       "bloqueada": true,
       "capacidad": 95,
-      "costo_unitario": 31
+      "costo_unitario": 3100
     },
     {
       "id": "r11",
@@ -237,7 +237,7 @@
       "destino": "z5",
       "bloqueada": false,
       "capacidad": 160,
-      "costo_unitario": 25
+      "costo_unitario": 2500
     }
   ]
 }

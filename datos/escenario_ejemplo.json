@@ -32,10 +32,10 @@
     {"id": "z3", "nombre": "Los Pinos", "poblacion": 75, "prioridad": "media", "demanda": {"mercado": 10, "agua": 55}}
   ],
   "rutas": [
-    {"id": "r1", "origen": "c1", "destino": "z1", "bloqueada": false, "capacidad": 130, "costo_unitario": 100},
-    {"id": "r2", "origen": "c1", "destino": "z2", "bloqueada": true, "capacidad": 100, "costo_unitario": 80},
-    {"id": "r3", "origen": "c1", "destino": "z3", "bloqueada": false, "capacidad": 70, "costo_unitario": 110},
-    {"id": "r4", "origen": "c2", "destino": "z2", "bloqueada": false, "capacidad": 90, "costo_unitario": 95},
-    {"id": "r5", "origen": "c2", "destino": "z1", "bloqueada": false, "capacidad": 70, "costo_unitario": 120, "ayudas_incompatibles": ["mercado"]}
+    {"id": "r1", "origen": "c1", "destino": "z1", "bloqueada": false, "capacidad": 130, "costo_unitario": 10000},
+    {"id": "r2", "origen": "c1", "destino": "z2", "bloqueada": true, "capacidad": 100, "costo_unitario": 8000},
+    {"id": "r3", "origen": "c1", "destino": "z3", "bloqueada": false, "capacidad": 70, "costo_unitario": 11000},
+    {"id": "r4", "origen": "c2", "destino": "z2", "bloqueada": false, "capacidad": 90, "costo_unitario": 9500},
+    {"id": "r5", "origen": "c2", "destino": "z1", "bloqueada": false, "capacidad": 70, "costo_unitario": 12000, "ayudas_incompatibles": ["mercado"]}
   ]
 }

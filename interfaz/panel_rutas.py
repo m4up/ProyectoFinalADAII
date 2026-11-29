@@ -1,3 +1,4 @@
+from decimal import Decimal
 from tkinter import messagebox
 
 import customtkinter as ctk
@@ -10,6 +11,20 @@ from .panel_administracion import (
     entrada_formulario, habilitar_accion_de_pareja, leer_numero, opciones_entidades,
 )
 from .panel_inicio import BOSQUE, TEXTO_SECUNDARIO, VERDE, etiqueta
+
+
+def formatear_costo_cop(costo):
+    if costo == 0:
+        return "$0"
+
+    # Decimal conserva las cifras del costo al convertirlo a texto.
+    monto = Decimal(str(costo))
+    entero, _, decimales = format(monto, ",f").partition(".")
+    pesos = "$" + entero.replace(",", ".")
+    decimales = decimales.rstrip("0")
+    if decimales:
+        return f"{pesos},{decimales.ljust(2, '0')}"
+    return pesos
 
 
 class PanelRutas(PanelAdministracion):
@@ -72,8 +87,9 @@ class PanelRutas(PanelAdministracion):
     def valores_fila(self, ruta):
         centro, zona = self.entidades_de_ruta(ruta)
         estado = "Bloqueada" if ruta["bloqueada"] else "No bloqueada"
+        costo = formatear_costo_cop(ruta["costo_unitario"])
         return (ruta["id"], f"{centro['id']} — {centro['nombre']}", f"{zona['id']} — {zona['nombre']}",
-                ruta["capacidad"], ruta["costo_unitario"], estado, len(ruta.get("ayudas_incompatibles", [])))
+                ruta["capacidad"], costo, estado, len(ruta.get("ayudas_incompatibles", [])))
 
     def actualizar_acciones(self, evento=None):
         super().actualizar_acciones(evento)
@@ -101,7 +117,7 @@ class PanelRutas(PanelAdministracion):
         for columna, (campo, titulo, ejemplo) in enumerate((
             ("id", "Identificador", "Ej. r6"),
             ("capacidad", "Capacidad (UC)", "Ej. 120"),
-            ("costo_unitario", "Costo (COP/UC)", "Ej. 0,5"),
+            ("costo_unitario", "Costo (COP/UC)", "Ej. 2975,5"),
         )):
             fila_datos.grid_columnconfigure(columna, weight=1, uniform="datos")
             etiqueta(fila_datos, titulo, 13, True, wraplength=116).grid(

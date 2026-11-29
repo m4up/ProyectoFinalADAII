@@ -490,7 +490,7 @@
       "destino": "z1",
       "bloqueada": false,
       "capacidad": 326,
-      "costo_unitario": 29.5
+      "costo_unitario": 2950
     },
     {
       "id": "r2",
@@ -498,7 +498,7 @@
       "destino": "z2",
       "bloqueada": false,
       "capacidad": 379,
-      "costo_unitario": 35.25,
+      "costo_unitario": 3525,
       "ayudas_incompatibles": [
         "cubierta"
       ]
@@ -509,7 +509,7 @@
       "destino": "z3",
       "bloqueada": false,
       "capacidad": 432,
-      "costo_unitario": 41.0,
+      "costo_unitario": 4100,
       "ayudas_incompatibles": [
         "mascarillas"
       ]
@@ -520,7 +520,7 @@
       "destino": "z5",
       "bloqueada": false,
       "capacidad": 538,
-      "costo_unitario": 52.5
+      "costo_unitario": 5250
     },
     {
       "id": "r5",
@@ -528,7 +528,7 @@
       "destino": "z7",
       "bloqueada": true,
       "capacidad": 644,
-      "costo_unitario": 23.0
+      "costo_unitario": 2300
     },
     {
       "id": "r6",
@@ -536,7 +536,7 @@
       "destino": "z8",
       "bloqueada": false,
       "capacidad": 697,
-      "costo_unitario": 28.75
+      "costo_unitario": 2875
     },
     {
       "id": "r7",
@@ -544,7 +544,7 @@
       "destino": "z10",
       "bloqueada": false,
       "capacidad": 803,
-      "costo_unitario": 40.25
+      "costo_unitario": 4025
     },
     {
       "id": "r8",
@@ -552,7 +552,7 @@
       "destino": "z13",
       "bloqueada": false,
       "capacidad": 242,
-      "costo_unitario": 57.5
+      "costo_unitario": 5750
     },
     {
       "id": "r9",
@@ -560,7 +560,7 @@
       "destino": "z14",
       "bloqueada": true,
       "capacidad": 295,
-      "costo_unitario": 22.25,
+      "costo_unitario": 2225,
       "ayudas_incompatibles": [
         "agua"
       ]
@@ -571,7 +571,7 @@
       "destino": "z1",
       "bloqueada": false,
       "capacidad": 409,
-      "costo_unitario": 34.25
+      "costo_unitario": 3425
     },
     {
       "id": "r11",
@@ -579,7 +579,7 @@
       "destino": "z2",
       "bloqueada": false,
       "capacidad": 462,
-      "costo_unitario": 40.0
+      "costo_unitario": 4000
     },
     {
       "id": "r12",
@@ -587,7 +587,7 @@
       "destino": "z4",
       "bloqueada": true,
       "capacidad": 568,
-      "costo_unitario": 51.5
+      "costo_unitario": 5150
     },
     {
       "id": "r13",
@@ -595,7 +595,7 @@
       "destino": "z6",
       "bloqueada": false,
       "capacidad": 674,
-      "costo_unitario": 22.0,
+      "costo_unitario": 2200,
       "ayudas_incompatibles": [
         "mantas",
         "cubierta"
@@ -607,7 +607,7 @@
       "destino": "z8",
       "bloqueada": false,
       "capacidad": 780,
-      "costo_unitario": 33.5
+      "costo_unitario": 3350
     },
     {
       "id": "r15",
@@ -615,7 +615,7 @@
       "destino": "z9",
       "bloqueada": false,
       "capacidad": 833,
-      "costo_unitario": 39.25
+      "costo_unitario": 3925
     },
     {
       "id": "r16",
@@ -623,7 +623,7 @@
       "destino": "z11",
       "bloqueada": false,
       "capacidad": 219,
-      "costo_unitario": 50.75,
+      "costo_unitario": 5075,
       "ayudas_incompatibles": [
         "agua"
       ]
@@ -634,7 +634,7 @@
       "destino": "z14",
       "bloqueada": false,
       "capacidad": 378,
-      "costo_unitario": 27.0
+      "costo_unitario": 2700
     },
     {
       "id": "r18",
@@ -642,7 +642,7 @@
       "destino": "z3",
       "bloqueada": false,
       "capacidad": 598,
-      "costo_unitario": 50.5
+      "costo_unitario": 5050
     },
     {
       "id": "r19",
@@ -650,7 +650,7 @@
       "destino": "z4",
       "bloqueada": false,
       "capacidad": 651,
-      "costo_unitario": 56.25
+      "costo_unitario": 5625
     },
     {
       "id": "r20",
@@ -658,7 +658,7 @@
       "destino": "z5",
       "bloqueada": false,
       "capacidad": 704,
-      "costo_unitario": 21.0
+      "costo_unitario": 2100
     },
     {
       "id": "r21",
@@ -666,7 +666,7 @@
       "destino": "z7",
       "bloqueada": false,
       "capacidad": 810,
-      "costo_unitario": 32.5
+      "costo_unitario": 3250
     },
     {
       "id": "r22",
@@ -674,7 +674,7 @@
       "destino": "z10",
       "bloqueada": false,
       "capacidad": 249,
-      "costo_unitario": 49.75
+      "costo_unitario": 4975
     },
     {
       "id": "r23",
@@ -682,7 +682,7 @@
       "destino": "z12",
       "bloqueada": true,
       "capacidad": 355,
-      "costo_unitario": 20.25
+      "costo_unitario": 2025
     },
     {
       "id": "r24",
@@ -690,7 +690,7 @@
       "destino": "z15",
       "bloqueada": false,
       "capacidad": 514,
-      "costo_unitario": 37.5,
+      "costo_unitario": 3750,
       "ayudas_incompatibles": [
         "alimentos"
       ]
@@ -701,7 +701,7 @@
       "destino": "z16",
       "bloqueada": false,
       "capacidad": 567,
-      "costo_unitario": 43.25
+      "costo_unitario": 4325
     },
     {
       "id": "r26",
@@ -709,7 +709,7 @@
       "destino": "z2",
       "bloqueada": false,
       "capacidad": 628,
-      "costo_unitario": 49.5
+      "costo_unitario": 4950
     },
     {
       "id": "r27",
@@ -717,7 +717,7 @@
       "destino": "z5",
       "bloqueada": false,
       "capacidad": 787,
-      "costo_unitario": 25.75
+      "costo_unitario": 2575
     },
     {
       "id": "r28",
@@ -725,7 +725,7 @@
       "destino": "z6",
       "bloqueada": false,
       "capacidad": 840,
-      "costo_unitario": 31.5
+      "costo_unitario": 3150
     },
     {
       "id": "r29",
@@ -733,7 +733,7 @@
       "destino": "z9",
       "bloqueada": false,
       "capacidad": 279,
-      "costo_unitario": 48.75
+      "costo_unitario": 4875
     },
     {
       "id": "r30",
@@ -741,7 +741,7 @@
       "destino": "z11",
       "bloqueada": false,
       "capacidad": 385,
-      "costo_unitario": 19.25
+      "costo_unitario": 1925
     },
     {
       "id": "r31",
@@ -749,7 +749,7 @@
       "destino": "z12",
       "bloqueada": false,
       "capacidad": 438,
-      "costo_unitario": 25.0
+      "costo_unitario": 2500
     },
     {
       "id": "r32",
@@ -757,7 +757,7 @@
       "destino": "z13",
       "bloqueada": false,
       "capacidad": 491,
-      "costo_unitario": 30.75,
+      "costo_unitario": 3075,
       "ayudas_incompatibles": [
         "higiene"
       ]
@@ -768,7 +768,7 @@
       "destino": "z17",
       "bloqueada": false,
       "capacidad": 703,
-      "costo_unitario": 53.75
+      "costo_unitario": 5375
     },
     {
       "id": "r34",
@@ -776,7 +776,7 @@
       "destino": "z18",
       "bloqueada": true,
       "capacidad": 756,
-      "costo_unitario": 59.5,
+      "costo_unitario": 5950,
       "ayudas_incompatibles": [
         "cubierta",
         "mantas"
@@ -788,7 +788,7 @@
       "destino": "z4",
       "bloqueada": false,
       "capacidad": 817,
-      "costo_unitario": 24.75
+      "costo_unitario": 2475
     },
     {
       "id": "r36",
@@ -796,7 +796,7 @@
       "destino": "z7",
       "bloqueada": false,
       "capacidad": 256,
-      "costo_unitario": 42.0
+      "costo_unitario": 4200
     },
     {
       "id": "r37",
@@ -804,7 +804,7 @@
       "destino": "z8",
       "bloqueada": false,
       "capacidad": 309,
-      "costo_unitario": 47.75
+      "costo_unitario": 4775
     },
     {
       "id": "r38",
@@ -812,7 +812,7 @@
       "destino": "z10",
       "bloqueada": true,
       "capacidad": 415,
-      "costo_unitario": 59.25
+      "costo_unitario": 5925
     },
     {
       "id": "r39",
@@ -820,7 +820,7 @@
       "destino": "z12",
       "bloqueada": false,
       "capacidad": 521,
-      "costo_unitario": 29.75
+      "costo_unitario": 2975
     },
     {
       "id": "r40",
@@ -828,7 +828,7 @@
       "destino": "z14",
       "bloqueada": false,
       "capacidad": 627,
-      "costo_unitario": 41.25
+      "costo_unitario": 4125
     },
     {
       "id": "r41",
@@ -836,7 +836,7 @@
       "destino": "z15",
       "bloqueada": false,
       "capacidad": 680,
-      "costo_unitario": 47.0
+      "costo_unitario": 4700
     },
     {
       "id": "r42",
@@ -844,7 +844,7 @@
       "destino": "z17",
       "bloqueada": false,
       "capacidad": 786,
-      "costo_unitario": 58.5,
+      "costo_unitario": 5850,
       "ayudas_incompatibles": [
         "agua",
         "cubierta"
@@ -856,7 +856,7 @@
       "destino": "z6",
       "bloqueada": false,
       "capacidad": 286,
-      "costo_unitario": 41.0
+      "costo_unitario": 4100
     },
     {
       "id": "r44",
@@ -864,7 +864,7 @@
       "destino": "z9",
       "bloqueada": false,
       "capacidad": 445,
-      "costo_unitario": 58.25
+      "costo_unitario": 5825
     },
     {
       "id": "r45",
@@ -872,7 +872,7 @@
       "destino": "z11",
       "bloqueada": false,
       "capacidad": 551,
-      "costo_unitario": 28.75
+      "costo_unitario": 2875
     },
     {
       "id": "r46",
@@ -880,7 +880,7 @@
       "destino": "z13",
       "bloqueada": true,
       "capacidad": 657,
-      "costo_unitario": 40.25
+      "costo_unitario": 4025
     },
     {
       "id": "r47",
@@ -888,7 +888,7 @@
       "destino": "z15",
       "bloqueada": false,
       "capacidad": 763,
-      "costo_unitario": 51.75
+      "costo_unitario": 5175
     },
     {
       "id": "r48",
@@ -896,7 +896,7 @@
       "destino": "z16",
       "bloqueada": false,
       "capacidad": 816,
-      "costo_unitario": 57.5
+      "costo_unitario": 5750
     },
     {
       "id": "r49",
@@ -904,7 +904,7 @@
       "destino": "z17",
       "bloqueada": false,
       "capacidad": 869,
-      "costo_unitario": 22.25
+      "costo_unitario": 2225
     },
     {
       "id": "r50",
@@ -912,7 +912,7 @@
       "destino": "z19",
       "bloqueada": false,
       "capacidad": 255,
-      "costo_unitario": 33.75,
+      "costo_unitario": 3375,
       "ayudas_incompatibles": [
         "cubierta"
       ]
@@ -923,7 +923,7 @@
       "destino": "z2",
       "bloqueada": false,
       "capacidad": 877,
-      "costo_unitario": 22.75
+      "costo_unitario": 2275
     },
     {
       "id": "r52",
@@ -931,7 +931,7 @@
       "destino": "z6",
       "bloqueada": false,
       "capacidad": 369,
-      "costo_unitario": 45.75
+      "costo_unitario": 4575
     },
     {
       "id": "r53",
@@ -939,7 +939,7 @@
       "destino": "z9",
       "bloqueada": false,
       "capacidad": 528,
-      "costo_unitario": 22.0
+      "costo_unitario": 2200
     },
     {
       "id": "r54",
@@ -947,7 +947,7 @@
       "destino": "z12",
       "bloqueada": false,
       "capacidad": 687,
-      "costo_unitario": 39.25
+      "costo_unitario": 3925
     },
     {
       "id": "r55",
@@ -955,7 +955,7 @@
       "destino": "z15",
       "bloqueada": false,
       "capacidad": 846,
-      "costo_unitario": 56.5,
+      "costo_unitario": 5650,
       "ayudas_incompatibles": [
         "mascarillas"
       ]
@@ -966,7 +966,7 @@
       "destino": "z18",
       "bloqueada": false,
       "capacidad": 285,
-      "costo_unitario": 32.75
+      "costo_unitario": 3275
     },
     {
       "id": "r57",
@@ -974,7 +974,7 @@
       "destino": "z19",
       "bloqueada": true,
       "capacidad": 338,
-      "costo_unitario": 38.5
+      "costo_unitario": 3850
     },
     {
       "id": "r58",
@@ -982,7 +982,7 @@
       "destino": "z1",
       "bloqueada": false,
       "capacidad": 907,
-      "costo_unitario": 21.75
+      "costo_unitario": 2175
     },
     {
       "id": "r59",
@@ -990,7 +990,7 @@
       "destino": "z3",
       "bloqueada": false,
       "capacidad": 293,
-      "costo_unitario": 33.25
+      "costo_unitario": 3325
     },
     {
       "id": "r60",
@@ -998,7 +998,7 @@
       "destino": "z8",
       "bloqueada": false,
       "capacidad": 558,
-      "costo_unitario": 21.0
+      "costo_unitario": 2100
     },
     {
       "id": "r61",
@@ -1006,7 +1006,7 @@
       "destino": "z10",
       "bloqueada": false,
       "capacidad": 664,
-      "costo_unitario": 32.5
+      "costo_unitario": 3250
     },
     {
       "id": "r62",
@@ -1014,7 +1014,7 @@
       "destino": "z13",
       "bloqueada": false,
       "capacidad": 823,
-      "costo_unitario": 49.75
+      "costo_unitario": 4975
     },
     {
       "id": "r63",
@@ -1022,7 +1022,7 @@
       "destino": "z16",
       "bloqueada": true,
       "capacidad": 262,
-      "costo_unitario": 26.0
+      "costo_unitario": 2600
     },
     {
       "id": "r64",
@@ -1030,7 +1030,7 @@
       "destino": "z18",
       "bloqueada": false,
       "capacidad": 368,
-      "costo_unitario": 37.5
+      "costo_unitario": 3750
     },
     {
       "id": "r65",
@@ -1038,7 +1038,7 @@
       "destino": "z20",
       "bloqueada": false,
       "capacidad": 474,
-      "costo_unitario": 49.0,
+      "costo_unitario": 4900,
       "ayudas_incompatibles": [
         "agua"
       ]

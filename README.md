@@ -185,7 +185,7 @@ Al agregar, el selector de ayudas muestra las que aún no tienen demanda registr
 
 ## Rutas
 
-Al agregar, se ofrecen los centros con destinos disponibles. Elige una zona que aún no tenga una conexión con ese centro. Una ruta bloqueada también cuenta como conexión existente. El ID, el origen y el destino se mantienen fijos al editar. Configura la capacidad en unidades comunes de carga (UC) y el costo unitario en COP por UC transportada. Al seleccionar una fila se muestran los nombres de sus ayudas incompatibles.
+Al agregar, se ofrecen los centros con destinos disponibles. Elige una zona que aún no tenga una conexión con ese centro. Una ruta bloqueada también cuenta como conexión existente. El ID, el origen y el destino se mantienen fijos al editar. Configura la capacidad en unidades comunes de carga (UC). Introduce el costo unitario en COP por UC transportada, por ejemplo `2550` o `2975,50`, sin símbolo monetario ni separadores de miles. La tabla los muestra como `$2.550` y `$2.975,50`. El JSON guarda el costo como número. Al seleccionar una fila se muestran los nombres de sus ayudas incompatibles.
 
 Puedes registrar una ruta desde un centro inactivo y admitir capacidad cero. Marca **Ruta bloqueada** para impedir cualquier envío por ella en el futuro modelo. Las casillas de incompatibilidad solo restringen los tipos marcados y se conservan al bloquear la ruta. Una ruta no bloqueada todavía está sujeta al estado del centro, la capacidad y las incompatibilidades. Al eliminar una ruta se conservan sus centros, zonas y ayudas.
 
