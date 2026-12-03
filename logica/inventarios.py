@@ -1,3 +1,5 @@
+"""Operaciones para registrar, editar y eliminar inventarios y reservas mínimas."""
+
 from .ayudas import buscar_ayuda
 from .centros import buscar_centro
 from .validaciones import validar_numero

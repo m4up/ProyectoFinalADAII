@@ -1,8 +1,11 @@
+"""Panel para crear, editar, consultar y eliminar centros de almacenamiento."""
+
 from logica.centros import eliminar_centro, registrar_centro
 from .panel_administracion import PanelAdministracion, leer_numero
 
 
 class PanelCentros(PanelAdministracion):
+    """Administra los centros de almacenamiento desde la interfaz."""
     clave_lista = "centros"
     titulo_panel = "Centros de almacenamiento"
     descripcion_panel = "Administra el estado y la capacidad de despacho de cada centro."

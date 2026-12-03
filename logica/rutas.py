@@ -1,3 +1,5 @@
+"""Operaciones para validar y administrar rutas entre centros y zonas."""
+
 from .validaciones import validar_booleano, validar_numero, validar_texto
 
 

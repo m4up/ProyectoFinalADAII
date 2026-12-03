@@ -1,3 +1,5 @@
+"""Panel para administrar los tipos de ayuda, sus unidades, factores de carga y divisibilidad."""
+
 import customtkinter as ctk
 
 from logica.ayudas import eliminar_ayuda, registrar_ayuda
@@ -11,6 +13,7 @@ OTRA_UNIDAD = "Otra unidad"
 
 
 class SelectorUnidad(ctk.CTkFrame):
+    """Selector de unidades estándar o personalizadas."""
     def __init__(self, padre, unidad_original):
         super().__init__(padre, fg_color="transparent")
         self.unidad_original = unidad_original
@@ -48,6 +51,7 @@ class SelectorUnidad(ctk.CTkFrame):
 
 
 class PanelAyudas(PanelAdministracion):
+    """Administra tipos de ayuda y sus propiedades."""
     clave_lista = "tipos_ayuda"
     titulo_panel = "Tipos de ayuda"
     descripcion_panel = "Define la unidad, la divisibilidad y el consumo de capacidad de cada tipo de ayuda."

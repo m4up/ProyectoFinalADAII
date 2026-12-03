@@ -1,3 +1,5 @@
+"""Operaciones de registro, búsqueda, validación y eliminación de centros de almacenamiento."""
+
 from .validaciones import validar_booleano, validar_numero, validar_texto
 
 

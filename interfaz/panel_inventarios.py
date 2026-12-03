@@ -1,3 +1,5 @@
+"""Panel para registrar y modificar inventarios y reservas mínimas de cada centro."""
+
 import json
 from decimal import Decimal
 from tkinter import messagebox
@@ -11,6 +13,7 @@ from .panel_inicio import TEXTO_SECUNDARIO, etiqueta
 
 
 class PanelInventarios(PanelAdministracion):
+    """Administra existencias y reservas mínimas por centro y ayuda."""
     titulo_panel = "Inventarios"
     descripcion_panel = "Registra las existencias y la reserva mínima por centro y tipo de ayuda."
     titulo_tabla = "Existencias por centro"

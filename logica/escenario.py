@@ -1,3 +1,5 @@
+"""Creación y validación general del escenario y de las relaciones entre sus entidades."""
+
 from .ayudas import validar_datos_ayuda
 from .centros import validar_datos_centro
 from .inventarios import validar_reserva

@@ -1,3 +1,5 @@
+"""Operaciones de registro, búsqueda, validación y eliminación de tipos de ayuda."""
+
 from .validaciones import validar_booleano, validar_numero, validar_texto
 
 

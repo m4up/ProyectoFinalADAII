@@ -1,3 +1,5 @@
+"""Funciones para cargar y guardar escenarios JSON con validación y protección ante archivos incompletos."""
+
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile

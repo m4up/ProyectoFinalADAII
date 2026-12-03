@@ -1,3 +1,5 @@
+"""Reglas comunes para validar textos, números, booleanos, campos y cantidades."""
+
 from sys import float_info
 
 

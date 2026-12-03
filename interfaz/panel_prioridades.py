@@ -1,3 +1,5 @@
+"""Panel para administrar las prioridades y sus pesos de importancia."""
+
 import customtkinter as ctk
 
 from logica.prioridades import (
@@ -8,6 +10,7 @@ from .panel_inicio import BLANCO, VERDE, etiqueta
 
 
 class PanelPrioridades(PanelAdministracion):
+    """Administra los pesos que representan la importancia de cada prioridad."""
     clave_lista = "prioridades"
     titulo_panel = "Prioridades"
     descripcion_panel = "Define los pesos que se asignan a las zonas afectadas."

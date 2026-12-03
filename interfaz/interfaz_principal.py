@@ -1,3 +1,5 @@
+"""Coordina la ventana principal, la navegación entre paneles, los archivos de escenarios y la ejecución del optimizador."""
+
 from copy import deepcopy
 import ctypes
 from ctypes import wintypes
@@ -9,6 +11,7 @@ import customtkinter as ctk
 
 from logica.archivos_json import cargar_escenario, guardar_escenario
 from logica.escenario import crear_escenario, renombrar_escenario
+from optimizacion.solver import resolver_escenario
 from .panel_administracion import botones_dialogo, crear_dialogo, entrada_formulario
 from .panel_ayudas import PanelAyudas
 from .panel_centros import PanelCentros
@@ -98,6 +101,7 @@ def personalizar_barra_windows(ventana):
 
 
 class InterfazPrincipal(ctk.CTk):
+    """Ventana principal que conecta los paneles de administración con el escenario y el solver."""
     def __init__(self):
         ctk.set_appearance_mode("light")
         if sys.platform == "win32":
@@ -136,6 +140,7 @@ class InterfazPrincipal(ctk.CTk):
         self.inicio = PanelInicio(
             contenido, self.nuevo_escenario, self.seleccionar_escenario,
             self.guardar_escenario_actual, self.editar_nombre,
+            self.ejecutar_optimizacion,
         )
         self.centros = PanelCentros(contenido, self)
         self.ayudas = PanelAyudas(contenido, self)
@@ -276,6 +281,147 @@ class InterfazPrincipal(ctk.CTk):
 
         botones, _ = botones_dialogo(ventana, "Guardar cambios", aplicar)
         self.mostrar_dialogo(ventana, entrada, ficha, botones)
+
+    def ejecutar_optimizacion(self):
+        """Ejecuta el solver y presenta el resultado en la misma página de inicio."""
+        if self.escenario is None:
+            messagebox.showwarning(
+                "Optimización", "Primero crea o carga un escenario.", parent=self
+            )
+            return
+
+        try:
+            # Se informa al usuario antes de iniciar el cálculo.
+            self.informar("Construyendo el modelo y ejecutando el solver…", exito=False)
+            self.update_idletasks()
+            resultado = resolver_escenario(self.escenario)
+        except ValueError as error:
+            messagebox.showerror("Datos inválidos", str(error), parent=self)
+            return
+        except Exception as error:
+            messagebox.showerror(
+                "Error de optimización",
+                f"No fue posible resolver el escenario.\\n\\nDetalle: {error}",
+                parent=self,
+            )
+            return
+
+        def porcentaje(valor):
+            return "No aplica" if valor is None else f"{valor * 100:.2f}%"
+
+        # Si el solver no encontró un plan, se informa sin intentar leer datos inexistentes.
+        if resultado.get("envios") is None:
+            lineas = [
+                f"ESCENARIO: {self.escenario['nombre']}",
+                f"Estado de la solución: {resultado['estado'].upper()}",
+                "",
+                "No fue posible construir una distribución para este escenario.",
+                "Revisa las restricciones, capacidades y datos registrados.",
+                f"Variables del modelo: {resultado['numero_variables']}",
+                f"Restricciones del modelo: {resultado['numero_restricciones']}",
+                f"Tiempo de solución: {resultado['tiempo_solucion']:.3f} segundos",
+            ]
+            self.inicio.mostrar_resultados(resultado, lineas)
+            self.informar("El solver no encontró una solución utilizable", exito=False)
+            return
+
+        # Se construye un reporte de texto para que también pueda copiarse.
+        lineas = [
+            f"ESCENARIO: {self.escenario['nombre']}",
+            f"Estado de la solución: {resultado['estado'].upper()}",
+            "",
+            "INDICADORES GENERALES",
+            f"Cobertura global: {porcentaje(resultado['cobertura_global'])}",
+            f"Cobertura ponderada: {porcentaje(resultado['cobertura_ponderada'])}",
+            f"Costo total estimado: ${resultado['costo_total']:,.2f} COP",
+            f"Tiempo de solución: {resultado['tiempo_solucion']:.3f} segundos",
+            f"Variables del modelo: {resultado['numero_variables']}",
+            f"Restricciones del modelo: {resultado['numero_restricciones']}",
+            f"Rutas utilizadas: {len(resultado['rutas_utilizadas'])}",
+            "",
+            "COBERTURA POR ZONA",
+        ]
+        zonas = {zona["id"]: zona for zona in self.escenario["zonas"]}
+        for zona_id, cobertura in resultado["cobertura_por_zona"].items():
+            nombre = zonas[zona_id]["nombre"]
+            lineas.append(f"- {nombre}: {porcentaje(cobertura)}")
+
+        ayudas = {ayuda["id"]: ayuda for ayuda in self.escenario["tipos_ayuda"]}
+        centros = {centro["id"]: centro for centro in self.escenario["centros"]}
+
+        lineas.extend(["", "COBERTURA POR TIPO DE AYUDA"])
+        for ayuda_id, cobertura in resultado["cobertura_por_ayuda"].items():
+            lineas.append(f"- {ayudas[ayuda_id]['nombre']}: {porcentaje(cobertura)}")
+
+        lineas.extend(["", "CANTIDADES RECIBIDAS Y DEMANDA ATENDIDA POR ZONA"])
+        for zona_id, zona in zonas.items():
+            lineas.append(f"{zona['nombre']}:")
+            for ayuda_id, demanda in zona["demanda"].items():
+                recibida = resultado["demanda_atendida"][zona_id][ayuda_id]
+                lineas.append(
+                    f"  - {ayudas[ayuda_id]['nombre']}: {recibida} de {demanda} "
+                    f"{ayudas[ayuda_id]['unidad']}"
+                )
+
+        lineas.extend(["", "CANTIDADES ENVIADAS POR CENTRO"])
+        enviados_centro = {}
+        for envio in resultado["envios"]:
+            clave = (envio["id_centro"], envio["id_ayuda"])
+            enviados_centro[clave] = enviados_centro.get(clave, 0) + envio["cantidad"]
+        if enviados_centro:
+            for (centro_id, ayuda_id), cantidad in enviados_centro.items():
+                lineas.append(
+                    f"- {centros[centro_id]['nombre']}: {cantidad} "
+                    f"{ayudas[ayuda_id]['unidad']} de {ayudas[ayuda_id]['nombre']}"
+                )
+        else:
+            lineas.append("- No se realizaron envíos.")
+
+        lineas.extend(["", "RUTAS UTILIZADAS"])
+        lineas.append(
+            ", ".join(resultado["rutas_utilizadas"])
+            if resultado["rutas_utilizadas"] else "Ninguna"
+        )
+
+        lineas.extend(["", "ENVIOS REALIZADOS POR RUTA"])
+        if resultado["envios"]:
+            for envio in resultado["envios"]:
+                lineas.append(
+                    f"- {centros[envio['id_centro']]['nombre']} -> "
+                    f"{zonas[envio['id_zona']]['nombre']}: "
+                    f"{envio['cantidad']} {ayudas[envio['id_ayuda']]['unidad']} "
+                    f"({ayudas[envio['id_ayuda']]['nombre']}) por ruta {envio['id_ruta']}"
+                )
+        else:
+            lineas.append("- No se realizaron envíos.")
+
+        lineas.extend(["", "DEMANDA NO ATENDIDA"])
+        hubo_pendientes = False
+        ayudas = {ayuda["id"]: ayuda for ayuda in self.escenario["tipos_ayuda"]}
+        for zona_id, cantidades in resultado["demanda_no_atendida"].items():
+            for ayuda_id, cantidad in cantidades.items():
+                if cantidad > 1e-7:
+                    hubo_pendientes = True
+                    lineas.append(
+                        f"- {zonas[zona_id]['nombre']}: {cantidad} "
+                        f"{ayudas[ayuda_id]['unidad']} de {ayudas[ayuda_id]['nombre']}"
+                    )
+        if not hubo_pendientes:
+            lineas.append("- Toda la demanda fue atendida.")
+
+        lineas.extend(["", "INVENTARIO RESTANTE"])
+        for centro_id, cantidades in resultado["inventario_restante"].items():
+            centro = next(c for c in self.escenario["centros"] if c["id"] == centro_id)
+            lineas.append(f"{centro['nombre']}:")
+            for ayuda_id, cantidad in cantidades.items():
+                lineas.append(f"  - {ayudas[ayuda_id]['nombre']}: {cantidad}")
+
+        # Muestra el informe debajo de los controles de inicio, sin abrir otra ventana.
+        # El usuario puede desplazarse por la página para revisar todos los detalles.
+        self.inicio.mostrar_resultados(resultado, lineas)
+        self.inicio.panel_resultados.update_idletasks()
+        self.inicio.panel_resultados.focus_set()
+        self.informar("Optimización finalizada correctamente")
 
     def adaptar_tablas(self, evento):
         if evento.widget is self:

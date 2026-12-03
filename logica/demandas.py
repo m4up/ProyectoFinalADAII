@@ -1,3 +1,5 @@
+"""Operaciones para registrar, consultar y eliminar demandas por zona y tipo de ayuda."""
+
 from .ayudas import buscar_ayuda
 from .validaciones import validar_numero
 from .zonas import buscar_zona

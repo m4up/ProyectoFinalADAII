@@ -1,3 +1,5 @@
+"""Panel para registrar zonas afectadas, población y prioridad asignada."""
+
 import customtkinter as ctk
 
 from logica.zonas import eliminar_zona, registrar_zona
@@ -6,6 +8,7 @@ from .panel_inicio import BLANCO, VERDE
 
 
 class PanelZonas(PanelAdministracion):
+    """Administra zonas, población afectada y prioridad."""
     clave_lista = "zonas"
     titulo_panel = "Zonas afectadas"
     descripcion_panel = (

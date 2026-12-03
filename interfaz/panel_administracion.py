@@ -1,3 +1,5 @@
+"""Contiene controles reutilizables para formularios, selectores de entidades, tablas y ventanas de diálogo."""
+
 from tkinter import Label, StringVar, messagebox, ttk
 from tkinter.font import Font
 
@@ -45,6 +47,7 @@ def opciones_entidades(registros, con_peso=False):
 
 
 class SelectorEntidades(ctk.CTkComboBox):
+    """Selector reutilizable que muestra entidades y conserva sus identificadores."""
     def __init__(self, padre, registros, aviso, command=None):
         self.aviso = aviso
         self.opciones = opciones_entidades(registros)

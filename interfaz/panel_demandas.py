@@ -1,3 +1,5 @@
+"""Panel para registrar las cantidades solicitadas por zona y tipo de ayuda."""
+
 import json
 from tkinter import messagebox
 
@@ -10,6 +12,7 @@ from .panel_inicio import TEXTO_SECUNDARIO, etiqueta
 
 
 class PanelDemandas(PanelAdministracion):
+    """Administra cantidades demandadas por zona y tipo de ayuda."""
     titulo_panel = "Demandas"
     descripcion_panel = (
         "Registra las necesidades de cada zona. Los indicadores de zonas y tipos "

@@ -1,3 +1,5 @@
+"""Panel para administrar rutas, capacidades, costos, bloqueos e incompatibilidades."""
+
 from decimal import Decimal
 from tkinter import messagebox
 
@@ -28,6 +30,7 @@ def formatear_costo_cop(costo):
 
 
 class PanelRutas(PanelAdministracion):
+    """Administra las conexiones de transporte entre centros y zonas."""
     clave_lista = "rutas"
     titulo_panel = "Rutas"
     descripcion_panel = (

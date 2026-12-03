@@ -1,3 +1,5 @@
+"""Operaciones para registrar, consultar, editar y eliminar zonas afectadas."""
+
 from .validaciones import validar_numero, validar_texto
 
 

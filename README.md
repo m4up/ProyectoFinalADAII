@@ -34,7 +34,7 @@ La carga y el guardado de escenarios operativos usan la misma validación. Un bo
 
 Para que un escenario sea operativo, debe tener un nombre y al menos un centro, un tipo de ayuda, una prioridad y una zona con una prioridad registrada. Todos los registros deben cumplir el esquema y referenciar entidades existentes. La lista de rutas puede estar vacía. El inventario y la demanda pueden estar vacíos o en cero.
 
-Antes de reemplazar o cerrar un borrador o un escenario modificado, el programa ofrece guardar, descartar o cancelar. Si el guardado falla o se cancela, puedes seguir trabajando. **Ejecutar optimización** permanece deshabilitado mientras se integra el motor del integrante 2.
+Antes de reemplazar o cerrar un borrador o un escenario modificado, el programa ofrece guardar, descartar o cancelar. Si el guardado falla o se cancela, puedes seguir trabajando. **Ejecutar optimización** se habilita cuando el escenario supera la validación. El motor construye el modelo y muestra los resultados en una ventana de consulta.
 
 ## Estructura del proyecto
 
@@ -50,9 +50,9 @@ Antes de reemplazar o cerrar un borrador o un escenario modificado, el programa 
 | `logica/zonas.py` | Valida, registra, edita y elimina zonas, con protección para demandas y rutas. |
 | `logica/demandas.py` | Administra la cantidad solicitada por zona y tipo de ayuda. |
 | `logica/rutas.py` | Valida y administra las rutas, sus conexiones y sus incompatibilidades. |
-| `optimizacion/` | Paquete con `__init__.py` vacío, `modelo.py` con el punto de construcción y `solver.py` con el punto de entrada y validación. La implementación del motor está pendiente. |
+| `optimizacion/` | Construye el modelo MILP dinámico y lo resuelve en dos etapas con SciPy/HiGHS. |
 | [`documentacion/informe.md`](documentacion/informe.md) | Borrador grupal con los 17 apartados del informe técnico. |
-| `requirements.txt` | Declara las dependencias instalables de esta etapa. |
+| `requirements.txt` | Declara CustomTkinter, Pillow y SciPy (incluye el solver HiGHS). |
 | `.gitignore` | Excluye entornos, cachés, configuración personal y archivos locales. En `datos/`, solo admite los cuatro JSON oficiales. |
 | `datos/` | Ejemplo de desarrollo y tres instancias definitivas para las pruebas experimentales. |
 | `recursos/` | Imágenes e iconos que se resuelven respecto a la carpeta del proyecto. |
@@ -84,12 +84,12 @@ En [`datos/escenario_ejemplo.json`](datos/escenario_ejemplo.json), la ruta `r5` 
 
 ## Decisiones de modelamiento
 
-Las decisiones siguientes tienen la aprobación del integrante 1 para la entrega al integrante 2. El equipo debe ratificarlas antes de cerrar el contrato del solver. Actualmente la aplicación registra y valida los datos de entrada.
+Las decisiones siguientes se aplican en el modelo implementado y deben ser conocidas por todo el equipo para la sustentación.
 
 - **Restricciones adicionales.** Mantener la reserva mínima de inventario e impedir que los tipos incompatibles viajen por determinadas rutas. Por ahora las zonas se modelarán sin restricciones particulares adicionales. La validación rechaza el campo `restricciones` por zona.
 - **Unidades y divisibilidad.** Cada tipo conserva su unidad, su factor de carga y su condición divisible o indivisible. El factor interviene en capacidades y costos. La población es descriptiva y no modifica las demandas ni los pesos de prioridad.
 - **Función objetivo.** Optimizar en dos etapas. Primero maximizar la cobertura ponderada por prioridades. Después minimizar el costo de transporte conservando ese óptimo dentro de las tolerancias numéricas del solver.
-- **Implementación prevista.** Programación lineal entera mixta (MILP), con PuLP y CBC. Las cantidades serán continuas para ayudas divisibles y enteras para indivisibles. El modelo se construirá desde el JSON sin IDs ni tamaños fijos en el código.
+- **Implementación.** Programación lineal entera mixta (MILP), con SciPy/HiGHS. Las cantidades son continuas para ayudas divisibles y enteras para indivisibles. El modelo se construye desde el JSON sin IDs ni tamaños fijos en el código.
 
 ### Cobertura de necesidades
 
@@ -107,7 +107,7 @@ Si el escenario carece de demandas positivas, el futuro solver deberá devolver 
 
 ### Contrato de integración previsto
 
-**Entrada.** La firma es `resolver_escenario(escenario)`. Recibe el diccionario con el [esquema anterior](#formato-del-escenario-json), preparado por los formularios o cargado desde JSON. El punto de entrada valida el diccionario antes de entregarle una copia al constructor. La optimización debe ejecutarse sin consultar la interfaz ni modificar el escenario original. Para el modelo, una cantidad ausente de inventario, reserva o demanda equivale a cero. En la administración se conserva la diferencia entre una clave ausente y una registrada en cero.
+**Entrada.** La firma es `resolver_escenario(escenario)`. Recibe el diccionario con el [esquema anterior](#formato-del-escenario-json), preparado por los formularios o cargado desde JSON. El punto de entrada valida el diccionario antes de construir el modelo. La optimización no consulta la interfaz ni modifica el escenario original. Para el modelo, una cantidad ausente de inventario, reserva o demanda equivale a cero. En la administración se conserva la diferencia entre una clave ausente y una registrada en cero.
 
 ```python
 from logica.escenario import crear_escenario, validar_escenario
@@ -116,7 +116,7 @@ from optimizacion.modelo import construir_modelo
 from optimizacion.solver import resolver_escenario
 ```
 
-`crear_escenario()` devuelve un borrador. `cargar_escenario(ruta_archivo)` devuelve el diccionario validado. `guardar_escenario(escenario, ruta_archivo)` valida antes de escribir. `validar_escenario(escenario)` comprueba los datos sin mutarlos y lanza `ValueError` para datos inválidos. Por ahora `resolver_escenario()` también valida la entrada, y con datos válidos el flujo termina en `NotImplementedError`.
+`crear_escenario()` devuelve un borrador. `cargar_escenario(ruta_archivo)` devuelve el diccionario validado. `guardar_escenario(escenario, ruta_archivo)` valida antes de escribir. `validar_escenario(escenario)` comprueba los datos sin mutarlos y lanza `ValueError` para datos inválidos. `resolver_escenario()` valida la entrada, ejecuta las dos etapas de optimización e interpreta la solución.
 
 **Salida propuesta.** Un diccionario con las siguientes claves. Los IDs son `str`. Las cantidades (`int` para ayudas indivisibles, `int` o `float` para divisibles) se expresan en la unidad original de cada ayuda. Las capacidades de entrada se expresan en UC. Las coberturas son proporciones entre 0 y 1. La interfaz puede mostrarlas como porcentajes y presentar `None` como **No aplica** cuando existe un plan pero el indicador carece de denominador.
 
@@ -136,14 +136,14 @@ from optimizacion.solver import resolver_escenario
 
 El valor del primer objetivo se refleja en `cobertura_ponderada` cuando aplica. Los diccionarios de cantidades de un plan incluyen ceros explícitos por entidad y ayuda. Los estados propuestos son `optima` (optimalidad demostrada), `factible` (plan válido sin optimalidad demostrada), `infactible` (imposibilidad demostrada), `no_acotada`, `error` (fallo de ejecución) y `sin_solucion` (por ejemplo, se alcanzó un límite sin hallar un plan ni probar infactibilidad). Solo se declara `optima` si se demuestra la optimalidad de todas las etapas lexicográficas aplicables dentro de la tolerancia acordada. Los estados sin plan válido usan `None` en los campos del plan y sus indicadores. Un plan válido con cero envíos usa listas vacías y cantidades en cero donde corresponda.
 
-El integrante 1 aprobó los criterios matemáticos de la sección anterior. Los integrantes 2 y 3 deberán ratificar con el equipo esta estructura de salida, el mapeo de estados del solver y las tolerancias. El cálculo de esas salidas está pendiente.
+La implementación entrega esta estructura desde `resolver_escenario()`. La interfaz presenta el estado, las coberturas, el costo, el tiempo, el tamaño del modelo, los envíos, la demanda pendiente y el inventario restante.
 
 ## Etapas y distribución del trabajo
 
 1. **Base del proyecto.** Estructura y ventana principal.
 2. **Integrante 1.** Base completada con escenarios JSON, validaciones, los siete paneles de entrada, las tres instancias definitivas y el borrador técnico. Entrega la propuesta de integración para revisión grupal.
-3. **Integrante 2.** Continúa en `optimizacion/modelo.py` y `optimizacion/solver.py`. Le corresponde formular e implementar el modelo con PuLP/CBC y plantear la instancia reducida de Branch and Bound. PuLP y CBC se configurarán en esa etapa.
-4. **Integrante 3.** Continúa desde la salida ratificada de `resolver_escenario()`. Le corresponden la interpretación, la interfaz de resultados, las pruebas experimentales, el análisis computacional y de Branch and Bound y la integración. La revisión final del informe es grupal.
+3. **Integrante 2.** Revisa y sustenta `optimizacion/modelo.py` y `optimizacion/solver.py`, que implementan el MILP con SciPy/HiGHS, y explica la instancia reducida de Branch and Bound. El equipo debe conocer las restricciones y la función objetivo para defender el modelo.
+4. **Integrante 3.** Revisa la interfaz de resultados, ejecuta las instancias de prueba y actualiza las mediciones en el informe cuando cambie el equipo o la versión del solver. La revisión final del informe es grupal.
 
 ## Centros de almacenamiento
 

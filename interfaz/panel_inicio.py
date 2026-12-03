@@ -1,3 +1,5 @@
+"""Construye el panel de inicio con el estado del escenario, acciones principales e indicadores generales."""
+
 from functools import lru_cache
 from pathlib import Path
 
@@ -38,7 +40,8 @@ def etiqueta(padre, texto, tamano=15, negrita=False, color=BOSQUE, **opciones):
 
 
 class PanelInicio(ctk.CTkFrame):
-    def __init__(self, padre, nuevo, cargar, guardar, editar_nombre):
+    """Presenta el estado del escenario y permite crear, cargar, guardar y optimizar."""
+    def __init__(self, padre, nuevo, cargar, guardar, editar_nombre, optimizar):
         super().__init__(padre, fg_color=CREMA, corner_radius=0)
         self.grid_columnconfigure(0, weight=1)
         etiqueta(self, "Panel de control", 34, True).grid(row=0, sticky="w")
@@ -62,23 +65,25 @@ class PanelInicio(ctk.CTkFrame):
         acciones = ctk.CTkFrame(self, fg_color="transparent")
         acciones.grid(row=3, sticky="ew", pady=(16, 10))
         self.botones = []
+        self.boton_optimizar = None
         for texto, comando, simbolo in (
             ("Nuevo escenario", nuevo, "nuevo"), ("Cargar archivo JSON", cargar, "cargar"),
-            ("Guardar escenario", guardar, "guardar"), ("Ejecutar optimización", None, "optimizar"),
+            ("Guardar escenario", guardar, "guardar"), ("Ejecutar optimización", optimizar, "optimizar"),
         ):
             boton = ctk.CTkButton(
                 acciones, text=texto, command=comando, width=110, height=39,
                 image=icono(simbolo, BLANCO if comando else TEXTO_SECUNDARIO, 17),
-                font=("Segoe UI", 14), corner_radius=5, fg_color=VERDE if comando else "#DDE2DB",
+                font=("Segoe UI", 14), corner_radius=5, fg_color=VERDE,
                 text_color=BLANCO, text_color_disabled="#506055", hover_color=BOSQUE,
-                state="normal" if comando else "disabled",
             )
             self.botones.append(boton)
             if simbolo == "guardar":
                 self.boton_guardar = boton
+            if simbolo == "optimizar":
+                self.boton_optimizar = boton
 
         self.nota_motor = etiqueta(
-            self, "Motor de optimización pendiente de integración",
+            self, "Motor de optimización disponible",
             13, color=TEXTO_SECUNDARIO,
         )
         self.nota_motor.grid(row=4, sticky="ew", pady=(0, 16))
@@ -110,11 +115,48 @@ class PanelInicio(ctk.CTkFrame):
             compound="left", padx=5,
         )
         self.texto_aviso.pack(anchor="w", padx=16, pady=8)
-        resumen = ctk.CTkFrame(self, fg_color=BLANCO, corner_radius=6)
-        resumen.grid(row=7, sticky="ew", pady=(14, 0))
-        etiqueta(resumen, "Resumen del escenario", 19, True).pack(anchor="w", padx=16, pady=(12, 2))
-        self.detalle = etiqueta(resumen, "", 15)
-        self.detalle.pack(fill="x", padx=16, pady=(2, 14))
+        # Aquí se mostrarán los resultados cuando el usuario ejecute la optimización.
+        # El panel permanece oculto hasta que exista una solución.
+        self.panel_resultados = ctk.CTkFrame(self, fg_color=BLANCO, corner_radius=8)
+        self.panel_resultados.grid_columnconfigure(0, weight=1)
+        self.panel_resultados.grid_remove()
+        self.resultado_titulo = etiqueta(self.panel_resultados, "Resultado de la optimización", 22, True)
+        self.resultado_titulo.grid(row=0, column=0, sticky="w", padx=16, pady=(14, 3))
+        self.resultado_estado = etiqueta(self.panel_resultados, "", 14, True, VERDE)
+        self.resultado_estado.grid(row=1, column=0, sticky="w", padx=16, pady=(0, 12))
+
+        # Indicadores principales para entender rápidamente cómo quedó la distribución.
+        self.tarjetas_resultado = ctk.CTkFrame(self.panel_resultados, fg_color="transparent")
+        self.tarjetas_resultado.grid(row=2, column=0, sticky="ew", padx=10)
+        self.tarjetas_resultado.grid_columnconfigure((0, 1, 2), weight=1, uniform="resultado")
+        self.valores_resultado = {}
+        for columna, (clave, titulo) in enumerate((
+            ("cobertura", "Cobertura global"),
+            ("costo", "Costo de transporte"),
+            ("tiempo", "Tiempo de solución"),
+        )):
+            tarjeta = ctk.CTkFrame(self.tarjetas_resultado, fg_color="#F1F4EF", corner_radius=6)
+            tarjeta.grid(row=0, column=columna, sticky="ew", padx=4, pady=4)
+            etiqueta(tarjeta, titulo, 12, color=TEXTO_SECUNDARIO).pack(anchor="w", padx=10, pady=(9, 2))
+            valor = etiqueta(tarjeta, "—", 20, True)
+            valor.pack(anchor="w", padx=10, pady=(0, 9))
+            self.valores_resultado[clave] = valor
+
+        etiqueta(self.panel_resultados, "Detalle de la distribución", 17, True).grid(
+            row=3, column=0, sticky="w", padx=16, pady=(14, 5)
+        )
+        self.texto_resultados = ctk.CTkTextbox(
+            self.panel_resultados, height=390, wrap="word", font=("Segoe UI", 13),
+            fg_color="#F8F9F6", text_color=BOSQUE, border_width=1,
+            border_color="#DDE4DA",
+        )
+        # Los títulos del informe se resaltan para separar visualmente cada sección.
+        # CTkTextbox permite cambiar el color de las etiquetas, pero no su fuente.
+        # La fuente general ya se define al crear el cuadro de texto.
+        self.texto_resultados.tag_config(
+            "titulo_seccion", foreground=VERDE
+        )
+        self.texto_resultados.grid(row=4, column=0, sticky="ew", padx=14, pady=(0, 14))
         self.columnas = 0
         self.ancho_anterior = 0
         self.organizar(2)
@@ -146,7 +188,7 @@ class PanelInicio(ctk.CTkFrame):
         else:
             columnas = 1
         self.organizar(columnas)
-        for texto in (self.subtitulo, self.nota_motor, self.detalle, self.texto_aviso):
+        for texto in (self.subtitulo, self.nota_motor, self.texto_aviso):
             texto.configure(wraplength=max(90, ancho - 75))
         self.nombre.configure(wraplength=max(90, ancho - 170))
 
@@ -174,7 +216,8 @@ class PanelInicio(ctk.CTkFrame):
             self.aviso.grid_remove()
 
         if escenario is None:
-            self.detalle.configure(text="Crea un escenario o carga un archivo JSON para consultar sus datos.")
+            self.boton_optimizar.configure(state="disabled")
+            self.nota_motor.configure(text="Abre un escenario válido para optimizar")
             return
 
         activos = sum(centro["activo"] for centro in escenario["centros"])
@@ -184,9 +227,43 @@ class PanelInicio(ctk.CTkFrame):
             validacion = "Datos válidos"
         except ValueError as error:
             validacion = str(error)
-        self.detalle.configure(text=(
-            f"{escenario['nombre']} · {estado}\n"
-            f"Centros activos: {activos}   ·   Inactivos: {len(escenario['centros']) - activos}\n"
-            f"Rutas no bloqueadas: {no_bloqueadas}   ·   Bloqueadas: {bloqueadas}\n"
-            f"Validación: {validacion}\nOptimización: pendiente de integración"
-        ))
+        # Solo se permite optimizar cuando la validación completa no encuentra errores.
+        self.boton_optimizar.configure(
+            state="normal" if validacion == "Datos válidos" else "disabled"
+        )
+        self.nota_motor.configure(
+            text="Motor de optimización disponible" if validacion == "Datos válidos"
+            else "Corrige los datos del escenario para poder optimizar"
+        )
+
+
+    def mostrar_resultados(self, resultado, lineas):
+        """Despliega el resultado completo dentro de la página principal."""
+        # Actualiza los tres indicadores destacados de la solución.
+        cobertura = resultado.get("cobertura_global")
+        self.valores_resultado["cobertura"].configure(
+            text="No aplica" if cobertura is None else f"{cobertura * 100:.2f}%"
+        )
+        costo = resultado.get("costo_total")
+        self.valores_resultado["costo"].configure(
+            text="No disponible" if costo is None else f"${costo:,.2f} COP"
+        )
+        tiempo = resultado.get("tiempo_solucion")
+        self.valores_resultado["tiempo"].configure(
+            text="—" if tiempo is None else f"{tiempo:.3f} s"
+        )
+
+        # El estado explica si el solver encontró una distribución óptima.
+        estado = str(resultado.get("estado", "desconocido")).replace("_", " ").upper()
+        self.resultado_estado.configure(text=f"Estado de la solución: {estado}")
+
+        # Inserta el informe línea por línea para destacar los títulos de cada sección.
+        self.texto_resultados.configure(state="normal")
+        self.texto_resultados.delete("1.0", "end")
+        for linea in lineas:
+            if linea and linea.isupper() and len(linea) > 3:
+                self.texto_resultados.insert("end", linea + "\n", "titulo_seccion")
+            else:
+                self.texto_resultados.insert("end", linea + "\n")
+        self.texto_resultados.configure(state="disabled")
+        self.panel_resultados.grid(row=7, column=0, sticky="ew", pady=(16, 4))
