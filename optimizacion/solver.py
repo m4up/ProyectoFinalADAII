@@ -225,7 +225,8 @@ def resolver_escenario(escenario):
     )
     primera_es_optima = primera.status == 0
     valores_finales = primera.x
-    estado_final = "optima" if primera_es_optima else "factible"
+    # Si la segunda etapa no entrega un plan, se conserva el plan factible de la primera.
+    estado_final = "factible"
 
     if primera_es_optima:
         # Segunda etapa: se minimiza el costo manteniendo la cobertura lograda.

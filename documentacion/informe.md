@@ -218,7 +218,7 @@ El paquete `optimizacion/` construye y ejecuta el modelo MILP. `resolver_escenar
 
 ## 11. Tecnologías utilizadas
 
-Python ejecuta la aplicación y sus validaciones. Tkinter aporta la base de la interfaz de escritorio y los diálogos de archivos. CustomTkinter proporciona los controles y el estilo visual. `ttk.Treeview` presenta las tablas seleccionables de administración. Pillow permite cargar y adaptar los iconos. JSON es el formato de persistencia, SciPy/HiGHS resuelve el modelo MILP y `unittest` ejecuta las pruebas de lógica.
+Python ejecuta la aplicación y sus validaciones. Tkinter aporta la base de la interfaz de escritorio y los diálogos de archivos. CustomTkinter proporciona los controles y el estilo visual. `ttk.Treeview` presenta las tablas seleccionables de administración. Pillow permite cargar y adaptar los iconos. JSON es el formato de persistencia, NumPy representa los vectores del modelo, SciPy/HiGHS resuelve el MILP y `unittest` ejecuta las pruebas de lógica.
 
 Git se utiliza para el control de versiones y GitHub aloja el repositorio del equipo. Visual Studio Code se usa para editar, ejecutar y depurar el proyecto.
 
@@ -265,7 +265,7 @@ Las tres instancias definitivas se resolvieron con el mismo modelo y la misma co
 
 En las tres instancias el solver reportó el estado `optima`. La cobertura global es el promedio simple de las zonas con demanda positiva. La cobertura ponderada incorpora el peso de prioridad de cada zona. El costo se calcula en COP por unidad común de carga transportada.
 
-La demanda no atendida se presenta por zona y tipo de ayuda en la ventana de resultados. No se suman las cantidades pendientes de tipos distintos en un único total, porque pueden tener unidades diferentes (litros, kits, unidades, etc.). La aplicación también muestra el inventario restante por centro y los porcentajes de cobertura por tipo de ayuda.
+La demanda no atendida se presenta por zona y tipo de ayuda en el panel de resultados de Inicio. No se suman las cantidades pendientes de tipos distintos en un único total, porque pueden tener unidades diferentes (litros, kits, unidades, etc.). La aplicación también muestra el inventario restante por centro y los porcentajes de cobertura por tipo de ayuda.
 
 Las pruebas automáticas verifican, además, que no se utilicen rutas bloqueadas ni centros inactivos, que se respeten las reservas y demandas, que las ayudas indivisibles se envíen en cantidades enteras y que el escenario original no sea modificado.
 

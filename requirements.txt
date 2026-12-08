@@ -1,3 +1,4 @@
 customtkinter==5.2.2
 Pillow>=9.1
+numpy>=1.23.5
 scipy>=1.11

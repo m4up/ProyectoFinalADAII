@@ -2,19 +2,25 @@
 
 Sistema de Optimización para la Distribución de Ayudas Humanitarias.
 
-Proyecto final de Análisis y Diseño de Algoritmos II. El sistema ayudará a planificar el envío de distintos tipos de ayuda desde centros de acopio hacia zonas afectadas, según sus demandas, prioridades, rutas y costos.
+Proyecto final de Análisis y Diseño de Algoritmos II. El sistema ayuda a planificar el envío de distintos tipos de ayuda desde centros de acopio hacia zonas afectadas, según sus demandas, prioridades, rutas y costos.
+
+## Integrantes
+
+- Karen Sofía López
+- Karen Vanessa Gómez
+- Miguel Ángel Uribe
 
 ## Ejecutar en Windows
 
 Abre la carpeta `ProyectoFinalADAII` en Visual Studio Code y ejecuta estos comandos desde la terminal de PowerShell del proyecto. Se recomienda Python 3.11 con `pip` y Tkinter.
 
 ```powershell
-py -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
 
-Si el lanzador `py` no está disponible, selecciona la instalación con **Python: Select Interpreter** en Visual Studio Code. Si `python` ya apunta a ese intérprete en la terminal, puedes usar `python -m venv .venv` en el primer paso. Con las dependencias instaladas en el intérprete elegido, también puedes abrir `main.py` y pulsar **Run Python File**.
+Si usas Python 3.11 de Microsoft Store y el lanzador `py` no lo reconoce, usa `python3.11 -m venv .venv`. En Visual Studio Code, abre **Python: Select Interpreter** y selecciona `.venv\Scripts\python.exe` antes de ejecutar `main.py` con **Run Python File**.
 
 La aplicación abre en **Inicio**. Puedes administrar **Centros de almacenamiento**, **Tipos de ayuda**, **Inventarios**, **Prioridades**, **Zonas afectadas**, **Demandas** y **Rutas**. **Salir** y el cierre de la ventana comprueban si hay cambios sin guardar.
 
@@ -34,7 +40,7 @@ La carga y el guardado de escenarios operativos usan la misma validación. Un bo
 
 Para que un escenario sea operativo, debe tener un nombre y al menos un centro, un tipo de ayuda, una prioridad y una zona con una prioridad registrada. Todos los registros deben cumplir el esquema y referenciar entidades existentes. La lista de rutas puede estar vacía. El inventario y la demanda pueden estar vacíos o en cero.
 
-Antes de reemplazar o cerrar un borrador o un escenario modificado, el programa ofrece guardar, descartar o cancelar. Si el guardado falla o se cancela, puedes seguir trabajando. **Ejecutar optimización** se habilita cuando el escenario supera la validación. El motor construye el modelo y muestra los resultados en una ventana de consulta.
+Antes de reemplazar o cerrar un borrador o un escenario modificado, el programa ofrece guardar, descartar o cancelar. Si el guardado falla o se cancela, puedes seguir trabajando. **Ejecutar optimización** se habilita cuando el escenario supera la validación. El motor construye el modelo y muestra los resultados dentro de Inicio. El botón queda deshabilitado durante el cálculo y vuelve a habilitarse si el escenario sigue siendo válido. Editar o reemplazar el escenario retira el resultado anterior.
 
 ## Estructura del proyecto
 
@@ -51,8 +57,8 @@ Antes de reemplazar o cerrar un borrador o un escenario modificado, el programa 
 | `logica/demandas.py` | Administra la cantidad solicitada por zona y tipo de ayuda. |
 | `logica/rutas.py` | Valida y administra las rutas, sus conexiones y sus incompatibilidades. |
 | `optimizacion/` | Construye el modelo MILP dinámico y lo resuelve en dos etapas con SciPy/HiGHS. |
-| [`documentacion/informe.md`](documentacion/informe.md) | Borrador grupal con los 17 apartados del informe técnico. |
-| `requirements.txt` | Declara CustomTkinter, Pillow y SciPy (incluye el solver HiGHS). |
+| [`documentacion/informe.md`](documentacion/informe.md) | Informe técnico editable con los 17 apartados del proyecto. |
+| `requirements.txt` | Declara CustomTkinter y Pillow para la interfaz, y NumPy y SciPy para la optimización con HiGHS. |
 | `.gitignore` | Excluye entornos, cachés, configuración personal y archivos locales. En `datos/`, solo admite los cuatro JSON oficiales. |
 | `datos/` | Ejemplo de desarrollo y tres instancias definitivas para las pruebas experimentales. |
 | `recursos/` | Imágenes e iconos que se resuelven respecto a la carpeta del proyecto. |
@@ -103,9 +109,9 @@ Las decisiones siguientes se aplican en el modelo implementado y deben ser conoc
 
 Las demandas en cero y las zonas sin demanda positiva quedan fuera de los promedios. Una demanda positiva con cero recibido sí participa y aporta cobertura cero. Los cocientes se calculan dentro de cada tipo de ayuda para evitar sumar cantidades de unidades distintas.
 
-Si el escenario carece de demandas positivas, el futuro solver deberá devolver un plan sin envíos, conservar el inventario y reportar costo de transporte cero y coberturas **No aplica**. Este caso se tratará sin dividir entre cero.
+Si el escenario carece de demandas positivas, el solver devuelve un plan sin envíos, conserva el inventario y reporta costo cero y coberturas **No aplica**.
 
-### Contrato de integración previsto
+### Contrato de integración
 
 **Entrada.** La firma es `resolver_escenario(escenario)`. Recibe el diccionario con el [esquema anterior](#formato-del-escenario-json), preparado por los formularios o cargado desde JSON. El punto de entrada valida el diccionario antes de construir el modelo. La optimización no consulta la interfaz ni modifica el escenario original. Para el modelo, una cantidad ausente de inventario, reserva o demanda equivale a cero. En la administración se conserva la diferencia entre una clave ausente y una registrada en cero.
 
@@ -118,7 +124,7 @@ from optimizacion.solver import resolver_escenario
 
 `crear_escenario()` devuelve un borrador. `cargar_escenario(ruta_archivo)` devuelve el diccionario validado. `guardar_escenario(escenario, ruta_archivo)` valida antes de escribir. `validar_escenario(escenario)` comprueba los datos sin mutarlos y lanza `ValueError` para datos inválidos. `resolver_escenario()` valida la entrada, ejecuta las dos etapas de optimización e interpreta la solución.
 
-**Salida propuesta.** Un diccionario con las siguientes claves. Los IDs son `str`. Las cantidades (`int` para ayudas indivisibles, `int` o `float` para divisibles) se expresan en la unidad original de cada ayuda. Las capacidades de entrada se expresan en UC. Las coberturas son proporciones entre 0 y 1. La interfaz puede mostrarlas como porcentajes y presentar `None` como **No aplica** cuando existe un plan pero el indicador carece de denominador.
+**Salida.** Un diccionario con las siguientes claves. Los IDs son `str`. Las cantidades (`int` para ayudas indivisibles, `int` o `float` para divisibles) se expresan en la unidad original de cada ayuda. Las capacidades de entrada se expresan en UC. Las coberturas son proporciones entre 0 y 1. La interfaz puede mostrarlas como porcentajes y presentar `None` como **No aplica** cuando existe un plan pero el indicador carece de denominador.
 
 | Clave | Tipo y contenido cuando hay un plan |
 |---|---|
@@ -134,9 +140,9 @@ from optimizacion.solver import resolver_escenario
 | `tiempo_solucion` | `float` en segundos para las etapas de resolución ejecutadas, o `None` si no está disponible. |
 | `numero_variables`, `numero_restricciones` | Cada una es `int` o `None` si no está disponible. |
 
-El valor del primer objetivo se refleja en `cobertura_ponderada` cuando aplica. Los diccionarios de cantidades de un plan incluyen ceros explícitos por entidad y ayuda. Los estados propuestos son `optima` (optimalidad demostrada), `factible` (plan válido sin optimalidad demostrada), `infactible` (imposibilidad demostrada), `no_acotada`, `error` (fallo de ejecución) y `sin_solucion` (por ejemplo, se alcanzó un límite sin hallar un plan ni probar infactibilidad). Solo se declara `optima` si se demuestra la optimalidad de todas las etapas lexicográficas aplicables dentro de la tolerancia acordada. Los estados sin plan válido usan `None` en los campos del plan y sus indicadores. Un plan válido con cero envíos usa listas vacías y cantidades en cero donde corresponda.
+El valor del primer objetivo se refleja en `cobertura_ponderada` cuando aplica. Los diccionarios de cantidades de un plan incluyen ceros explícitos por entidad y ayuda. Los estados de resultado son `optima` (optimalidad demostrada), `factible` (plan válido sin optimalidad demostrada), `infactible` (imposibilidad demostrada), `no_acotada` y `sin_solucion` (por ejemplo, se alcanzó un límite sin hallar un plan ni probar infactibilidad). La interfaz muestra un aviso si hay un error de ejecución. Cuando la segunda etapa no devuelve un plan, se conserva el de la primera como `factible`. Solo se declara `optima` si se demuestra la optimalidad de todas las etapas lexicográficas aplicables dentro de la tolerancia acordada. Los estados sin plan válido usan `None` en los campos del plan y sus indicadores. Un plan válido con cero envíos usa listas vacías y cantidades en cero donde corresponda.
 
-La implementación entrega esta estructura desde `resolver_escenario()`. La interfaz presenta el estado, las coberturas, el costo, el tiempo, el tamaño del modelo, los envíos, la demanda pendiente y el inventario restante.
+La implementación entrega esta estructura desde `resolver_escenario()`. La interfaz presenta el estado, las coberturas, el costo, el tiempo, el tamaño del modelo, los envíos, la demanda pendiente y el inventario restante. Los importes se muestran en COP con formato colombiano, por ejemplo `$2.975,50`. Los datos y cálculos conservan sus valores numéricos.
 
 ## Etapas y distribución del trabajo
 
@@ -209,7 +215,7 @@ Los datos son fijos y representan emergencias ficticias para uso académico. Par
 | [`instancia_mediana.json`](datos/instancia_mediana.json) | Sismo en Valle de Piedra | 5 (4/1) | 10 | 5 | 26 | 4 |
 | [`instancia_grande.json`](datos/instancia_grande.json) | Incendios forestales en Sierra del Mirlo | 8 (6/2) | 20 | 6 | 65 | 9 |
 
-Las tres instancias incluyen prioridades variadas, escasez de inventario, reservas mínimas y rutas con incompatibilidades. `escenario_ejemplo.json` se conserva como ejemplo de desarrollo. Los resultados experimentales se obtendrán tras integrar el solver.
+Las tres instancias incluyen prioridades variadas, escasez de inventario, reservas mínimas y rutas con incompatibilidades. `escenario_ejemplo.json` se conserva como ejemplo de desarrollo. Las mediciones de referencia se conservan en el apartado 14 del [informe técnico](documentacion/informe.md#14-resultados-experimentales).
 
 ## Pruebas de lógica
 
@@ -224,3 +230,5 @@ En el entorno virtual de Windows también puedes ejecutar:
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s pruebas -v
 ```
+
+La suite contiene 47 pruebas en `pruebas/` y se ejecuta con `.\.venv\Scripts\python.exe -m unittest discover -s pruebas -v`.

@@ -2,9 +2,12 @@
 
 from copy import deepcopy
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import TestCase
+from unittest.mock import patch
 
 from logica.archivos_json import cargar_escenario
+from optimizacion.modelo import construir_modelo
 from optimizacion.solver import resolver_escenario
 
 
@@ -34,6 +37,20 @@ class PruebasOptimizacion(TestCase):
                 self.assertGreaterEqual(resultado["cobertura_global"], 0)
                 self.assertLessEqual(resultado["cobertura_global"], 1)
                 self.assertGreaterEqual(resultado["costo_total"], 0)
+
+    def test_segunda_etapa_sin_plan_conserva_el_primero_como_factible(self):
+        escenario = cargar_escenario(CARPETA_DATOS / "instancia_pequena.json")
+        modelo = construir_modelo(escenario)
+        primera = SimpleNamespace(status=0, x=[0.0] * modelo["numero_variables"])
+        segunda = SimpleNamespace(status=1, x=None)
+
+        with patch("optimizacion.solver.milp", side_effect=[primera, segunda]) as milp:
+            resultado = resolver_escenario(escenario)
+
+        self.assertEqual(milp.call_count, 2)
+        self.assertEqual(resultado["estado"], "factible")
+        self.assertEqual(resultado["envios"], [])
+        self.assertEqual(resultado["numero_variables"], modelo["numero_variables"])
 
     def test_no_usa_rutas_bloqueadas_ni_centros_inactivos(self):
         escenario, resultado = self.resolver_archivo("instancia_pequena.json")

@@ -1,5 +1,7 @@
 """Construye el panel de inicio con el estado del escenario, acciones principales e indicadores generales."""
 
+from copy import deepcopy
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
@@ -39,6 +41,56 @@ def etiqueta(padre, texto, tamano=15, negrita=False, color=BOSQUE, **opciones):
     )
 
 
+def formatear_costo_cop(costo):
+    if costo == 0:
+        return "$0"
+
+    # Decimal conserva las cifras del costo al convertirlo a texto.
+    monto = Decimal(str(costo))
+    entero, _, decimales = format(monto, ",f").partition(".")
+    pesos = "$" + entero.replace(",", ".")
+    decimales = decimales.rstrip("0")
+    if decimales:
+        return f"{pesos},{decimales.ljust(2, '0')}"
+    return pesos
+
+
+def formatear_costo_total(costo):
+    if costo is None:
+        return "No disponible"
+    return f"{formatear_costo_cop(round(costo, 2))} COP"
+
+
+def formatear_porcentaje(valor):
+    if valor is None:
+        return "No aplica"
+    porcentaje = f"{valor * 100:.2f}".replace(".", ",")
+    return f"{porcentaje} %"
+
+
+def formatear_tiempo(tiempo):
+    if tiempo is None:
+        return "—"
+    segundos = f"{tiempo:.3f}".replace(".", ",")
+    return f"{segundos} s"
+
+
+def formatear_estado(estado):
+    if estado == "optima":
+        return "Óptima"
+    if estado == "sin_solucion":
+        return "Sin solución"
+    return estado.replace("_", " ").capitalize()
+
+
+def _configurar_boton_accion(boton, simbolo, habilitado, tamano=17):
+    boton.configure(
+        state="normal" if habilitado else "disabled",
+        fg_color=VERDE if habilitado else "#DDE2DB",
+        image=icono(simbolo, BLANCO if habilitado else TEXTO_SECUNDARIO, tamano),
+    )
+
+
 class PanelInicio(ctk.CTkFrame):
     """Presenta el estado del escenario y permite crear, cargar, guardar y optimizar."""
     def __init__(self, padre, nuevo, cargar, guardar, editar_nombre, optimizar):
@@ -66,6 +118,7 @@ class PanelInicio(ctk.CTkFrame):
         acciones.grid(row=3, sticky="ew", pady=(16, 10))
         self.botones = []
         self.boton_optimizar = None
+        self.optimizando = False
         for texto, comando, simbolo in (
             ("Nuevo escenario", nuevo, "nuevo"), ("Cargar archivo JSON", cargar, "cargar"),
             ("Guardar escenario", guardar, "guardar"), ("Ejecutar optimización", optimizar, "optimizar"),
@@ -81,9 +134,10 @@ class PanelInicio(ctk.CTkFrame):
                 self.boton_guardar = boton
             if simbolo == "optimizar":
                 self.boton_optimizar = boton
+                _configurar_boton_accion(boton, "optimizar", False)
 
         self.nota_motor = etiqueta(
-            self, "Motor de optimización disponible",
+            self, "Abre un escenario válido para optimizar",
             13, color=TEXTO_SECUNDARIO,
         )
         self.nota_motor.grid(row=4, sticky="ew", pady=(0, 16))
@@ -117,6 +171,7 @@ class PanelInicio(ctk.CTkFrame):
         self.texto_aviso.pack(anchor="w", padx=16, pady=8)
         # Aquí se mostrarán los resultados cuando el usuario ejecute la optimización.
         # El panel permanece oculto hasta que exista una solución.
+        self.escenario_resultados = None
         self.panel_resultados = ctk.CTkFrame(self, fg_color=BLANCO, corner_radius=8)
         self.panel_resultados.grid_columnconfigure(0, weight=1)
         self.panel_resultados.grid_remove()
@@ -193,16 +248,13 @@ class PanelInicio(ctk.CTkFrame):
         self.nombre.configure(wraplength=max(90, ancho - 170))
 
     def actualizar(self, escenario, estado):
+        if self.escenario_resultados is not None and escenario != self.escenario_resultados:
+            self.panel_resultados.grid_remove()
+            self.escenario_resultados = None
+
         abierto = escenario is not None
-        estado_boton = "normal" if abierto else "disabled"
-        fondo_boton = VERDE if abierto else "#DDE2DB"
-        tinta_icono = BLANCO if abierto else TEXTO_SECUNDARIO
-        self.boton_guardar.configure(
-            state=estado_boton, fg_color=fondo_boton, image=icono("guardar", tinta_icono, 17),
-        )
-        self.boton_editar_nombre.configure(
-            state=estado_boton, fg_color=fondo_boton, image=icono("editar", tinta_icono, 15),
-        )
+        _configurar_boton_accion(self.boton_guardar, "guardar", abierto)
+        _configurar_boton_accion(self.boton_editar_nombre, "editar", abierto, tamano=15)
         self.estado.configure(text=estado)
         self.nombre.configure(text=escenario["nombre"] if escenario else "Ningún escenario abierto")
         for clave, indicador in self.valores.items():
@@ -215,46 +267,41 @@ class PanelInicio(ctk.CTkFrame):
         else:
             self.aviso.grid_remove()
 
-        if escenario is None:
-            self.boton_optimizar.configure(state="disabled")
-            self.nota_motor.configure(text="Abre un escenario válido para optimizar")
-            return
+        self.actualizar_optimizacion(escenario)
 
-        activos = sum(centro["activo"] for centro in escenario["centros"])
-        no_bloqueadas = len(escenario["rutas"]) - bloqueadas
-        try:
-            validar_escenario(escenario)
-            validacion = "Datos válidos"
-        except ValueError as error:
-            validacion = str(error)
-        # Solo se permite optimizar cuando la validación completa no encuentra errores.
-        self.boton_optimizar.configure(
-            state="normal" if validacion == "Datos válidos" else "disabled"
-        )
-        self.nota_motor.configure(
-            text="Motor de optimización disponible" if validacion == "Datos válidos"
-            else "Corrige los datos del escenario para poder optimizar"
-        )
+    def actualizar_optimizacion(self, escenario):
+        habilitado = False
+        if self.optimizando:
+            texto = "Optimización en curso…"
+        elif escenario is None:
+            texto = "Abre un escenario válido para optimizar"
+        else:
+            try:
+                validar_escenario(escenario)
+            except ValueError:
+                texto = "Corrige los datos del escenario para poder optimizar"
+            else:
+                habilitado = True
+                texto = "Motor de optimización disponible"
 
+        _configurar_boton_accion(self.boton_optimizar, "optimizar", habilitado)
+        self.nota_motor.configure(text=texto)
 
-    def mostrar_resultados(self, resultado, lineas):
-        """Despliega el resultado completo dentro de la página principal."""
+    def mostrar_resultados(self, resultado, lineas, escenario):
+        """Despliega un resultado vinculado a la versión del escenario calculada."""
+        self.escenario_resultados = deepcopy(escenario)
         # Actualiza los tres indicadores destacados de la solución.
-        cobertura = resultado.get("cobertura_global")
         self.valores_resultado["cobertura"].configure(
-            text="No aplica" if cobertura is None else f"{cobertura * 100:.2f}%"
+            text=formatear_porcentaje(resultado.get("cobertura_global"))
         )
-        costo = resultado.get("costo_total")
         self.valores_resultado["costo"].configure(
-            text="No disponible" if costo is None else f"${costo:,.2f} COP"
+            text=formatear_costo_total(resultado.get("costo_total"))
         )
-        tiempo = resultado.get("tiempo_solucion")
         self.valores_resultado["tiempo"].configure(
-            text="—" if tiempo is None else f"{tiempo:.3f} s"
+            text=formatear_tiempo(resultado.get("tiempo_solucion"))
         )
 
-        # El estado explica si el solver encontró una distribución óptima.
-        estado = str(resultado.get("estado", "desconocido")).replace("_", " ").upper()
+        estado = formatear_estado(resultado.get("estado", "desconocido"))
         self.resultado_estado.configure(text=f"Estado de la solución: {estado}")
 
         # Inserta el informe línea por línea para destacar los títulos de cada sección.

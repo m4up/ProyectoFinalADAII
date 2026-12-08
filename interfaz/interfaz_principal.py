@@ -16,7 +16,10 @@ from .panel_administracion import botones_dialogo, crear_dialogo, entrada_formul
 from .panel_ayudas import PanelAyudas
 from .panel_centros import PanelCentros
 from .panel_demandas import PanelDemandas
-from .panel_inicio import BLANCO, BOSQUE, CREMA, RECURSOS, VERDE, PanelInicio, etiqueta, icono
+from .panel_inicio import (
+    BLANCO, BOSQUE, CREMA, RECURSOS, VERDE, PanelInicio, etiqueta,
+    formatear_costo_total, formatear_estado, formatear_porcentaje, formatear_tiempo, icono,
+)
 from .panel_inventarios import PanelInventarios
 from .panel_prioridades import PanelPrioridades
 from .panel_rutas import PanelRutas
@@ -284,57 +287,64 @@ class InterfazPrincipal(ctk.CTk):
 
     def ejecutar_optimizacion(self):
         """Ejecuta el solver y presenta el resultado en la misma página de inicio."""
+        if self.inicio.optimizando:
+            return
         if self.escenario is None:
             messagebox.showwarning(
                 "Optimización", "Primero crea o carga un escenario.", parent=self
             )
             return
 
+        self.inicio.optimizando = True
         try:
+            self.inicio.actualizar_optimizacion(self.escenario)
             # Se informa al usuario antes de iniciar el cálculo.
             self.informar("Construyendo el modelo y ejecutando el solver…", exito=False)
             self.update_idletasks()
             resultado = resolver_escenario(self.escenario)
         except ValueError as error:
+            self.ocultar_mensaje()
             messagebox.showerror("Datos inválidos", str(error), parent=self)
-            return
         except Exception as error:
+            self.ocultar_mensaje()
             messagebox.showerror(
                 "Error de optimización",
-                f"No fue posible resolver el escenario.\\n\\nDetalle: {error}",
+                f"No fue posible resolver el escenario.\n\nDetalle: {error}",
                 parent=self,
             )
-            return
+        else:
+            self.mostrar_resultado_optimizacion(resultado)
+        finally:
+            self.inicio.optimizando = False
+            self.inicio.actualizar_optimizacion(self.escenario)
 
-        def porcentaje(valor):
-            return "No aplica" if valor is None else f"{valor * 100:.2f}%"
-
+    def mostrar_resultado_optimizacion(self, resultado):
         # Si el solver no encontró un plan, se informa sin intentar leer datos inexistentes.
         if resultado.get("envios") is None:
             lineas = [
                 f"ESCENARIO: {self.escenario['nombre']}",
-                f"Estado de la solución: {resultado['estado'].upper()}",
+                f"Estado de la solución: {formatear_estado(resultado['estado'])}",
                 "",
                 "No fue posible construir una distribución para este escenario.",
                 "Revisa las restricciones, capacidades y datos registrados.",
                 f"Variables del modelo: {resultado['numero_variables']}",
                 f"Restricciones del modelo: {resultado['numero_restricciones']}",
-                f"Tiempo de solución: {resultado['tiempo_solucion']:.3f} segundos",
+                f"Tiempo de solución: {formatear_tiempo(resultado['tiempo_solucion'])}",
             ]
-            self.inicio.mostrar_resultados(resultado, lineas)
+            self.inicio.mostrar_resultados(resultado, lineas, self.escenario)
             self.informar("El solver no encontró una solución utilizable", exito=False)
             return
 
         # Se construye un reporte de texto para que también pueda copiarse.
         lineas = [
             f"ESCENARIO: {self.escenario['nombre']}",
-            f"Estado de la solución: {resultado['estado'].upper()}",
+            f"Estado de la solución: {formatear_estado(resultado['estado'])}",
             "",
             "INDICADORES GENERALES",
-            f"Cobertura global: {porcentaje(resultado['cobertura_global'])}",
-            f"Cobertura ponderada: {porcentaje(resultado['cobertura_ponderada'])}",
-            f"Costo total estimado: ${resultado['costo_total']:,.2f} COP",
-            f"Tiempo de solución: {resultado['tiempo_solucion']:.3f} segundos",
+            f"Cobertura global: {formatear_porcentaje(resultado['cobertura_global'])}",
+            f"Cobertura ponderada: {formatear_porcentaje(resultado['cobertura_ponderada'])}",
+            f"Costo total estimado: {formatear_costo_total(resultado['costo_total'])}",
+            f"Tiempo de solución: {formatear_tiempo(resultado['tiempo_solucion'])}",
             f"Variables del modelo: {resultado['numero_variables']}",
             f"Restricciones del modelo: {resultado['numero_restricciones']}",
             f"Rutas utilizadas: {len(resultado['rutas_utilizadas'])}",
@@ -344,14 +354,14 @@ class InterfazPrincipal(ctk.CTk):
         zonas = {zona["id"]: zona for zona in self.escenario["zonas"]}
         for zona_id, cobertura in resultado["cobertura_por_zona"].items():
             nombre = zonas[zona_id]["nombre"]
-            lineas.append(f"- {nombre}: {porcentaje(cobertura)}")
+            lineas.append(f"- {nombre}: {formatear_porcentaje(cobertura)}")
 
         ayudas = {ayuda["id"]: ayuda for ayuda in self.escenario["tipos_ayuda"]}
         centros = {centro["id"]: centro for centro in self.escenario["centros"]}
 
         lineas.extend(["", "COBERTURA POR TIPO DE AYUDA"])
         for ayuda_id, cobertura in resultado["cobertura_por_ayuda"].items():
-            lineas.append(f"- {ayudas[ayuda_id]['nombre']}: {porcentaje(cobertura)}")
+            lineas.append(f"- {ayudas[ayuda_id]['nombre']}: {formatear_porcentaje(cobertura)}")
 
         lineas.extend(["", "CANTIDADES RECIBIDAS Y DEMANDA ATENDIDA POR ZONA"])
         for zona_id, zona in zonas.items():
@@ -418,7 +428,7 @@ class InterfazPrincipal(ctk.CTk):
 
         # Muestra el informe debajo de los controles de inicio, sin abrir otra ventana.
         # El usuario puede desplazarse por la página para revisar todos los detalles.
-        self.inicio.mostrar_resultados(resultado, lineas)
+        self.inicio.mostrar_resultados(resultado, lineas, self.escenario)
         self.inicio.panel_resultados.update_idletasks()
         self.inicio.panel_resultados.focus_set()
         self.informar("Optimización finalizada correctamente")

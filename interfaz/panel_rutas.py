@@ -1,6 +1,5 @@
 """Panel para administrar rutas, capacidades, costos, bloqueos e incompatibilidades."""
 
-from decimal import Decimal
 from tkinter import messagebox
 
 import customtkinter as ctk
@@ -12,21 +11,7 @@ from .panel_administracion import (
     PanelAdministracion, SelectorEntidades, botones_dialogo, crear_dialogo,
     entrada_formulario, habilitar_accion_de_pareja, leer_numero, opciones_entidades,
 )
-from .panel_inicio import BOSQUE, TEXTO_SECUNDARIO, VERDE, etiqueta
-
-
-def formatear_costo_cop(costo):
-    if costo == 0:
-        return "$0"
-
-    # Decimal conserva las cifras del costo al convertirlo a texto.
-    monto = Decimal(str(costo))
-    entero, _, decimales = format(monto, ",f").partition(".")
-    pesos = "$" + entero.replace(",", ".")
-    decimales = decimales.rstrip("0")
-    if decimales:
-        return f"{pesos},{decimales.ljust(2, '0')}"
-    return pesos
+from .panel_inicio import BOSQUE, TEXTO_SECUNDARIO, VERDE, etiqueta, formatear_costo_cop
 
 
 class PanelRutas(PanelAdministracion):
